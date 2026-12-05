@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OU BCA MathProf AI | Osmania University 2026–2027</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- KaTeX CSS & JS for Fast, Crisp Mathematical Notation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Marked.js for Markdown Rendering in AI Responses -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-light: #0ea5e9;
+      --primary-soft: #e0f2fe;
+      --primary-bg: #f0f9ff;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --sidebar-width: 275px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(2, 132, 199, 0.08);
+      --shadow-lg: 0 14px 34px rgba(2, 132, 199, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--primary-bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #bae6fd;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7dd3fc;
+    }
+
+    /* Layout Shell */
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1040;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03);
+    }
+
+    .sidebar-header {
+      padding: 1.35rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sidebar-nav {
+      padding: 1rem 0.85rem;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .nav-section-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      font-weight: 700;
+      padding: 0.6rem 0.75rem 0.25rem;
+    }
+
+    .nav-item-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-item-btn i {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      transition: color 0.2s ease;
+    }
+
+    .nav-item-btn:hover {
+      background-color: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .nav-item-btn:hover i {
+      color: var(--primary);
+    }
+
+    .nav-item-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .nav-item-btn.active i {
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--surface-alt);
+    }
+
+    .textbook-badge-card {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      font-size: 0.76rem;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: margin-left 0.3s ease;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--border-color);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      color: var(--text-main);
+    }
+
+    /* View Containers */
+    .view-section {
+      display: none;
+      padding: 1.5rem;
+      animation: fadeSlideIn 0.3s ease forwards;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Surfaces */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .edu-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #bae6fd;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 48%, #38bdf8 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-banner::after {
+      content: "∑ ∫ ∂ λ ∇";
+      position: absolute;
+      right: 24px;
+      bottom: -14px;
+      font-size: 5rem;
+      font-weight: 800;
+      opacity: 0.12;
+      letter-spacing: 0.15em;
+      pointer-events: none;
+    }
+
+    /* Stat Pills & Icons */
+    .stat-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+
+    /* ChatGPT-style AI Tutor Interface */
+    .tutor-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+      height: calc(100vh - 115px);
+      min-height: 580px;
+    }
+
+    .tutor-sidebar-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-container {
+      background: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chat-header-bar {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mode-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mode-pill {
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill:hover {
+      background: #e0f2fe;
+    }
+
+    .mode-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+
+    .message-row {
+      display: flex;
+      gap: 0.9rem;
+      max-width: 88%;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .message-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-row.assistant {
+      align-self: flex-start;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .avatar-ai {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: white;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .avatar-user {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .message-bubble {
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      position: relative;
+      word-wrap: break-word;
+      overflow-x: auto;
+    }
+
+    .message-row.user .message-bubble {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+
+    .message-row.assistant .message-bubble {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Markdown & Math Formatting inside AI Bubble */
+    .message-bubble h1, .message-bubble h2, .message-bubble h3, .message-bubble h4 {
+      color: #0369a1;
+      font-weight: 700;
+      margin-top: 0.85rem;
+      margin-bottom: 0.45rem;
+      font-size: 1.05rem;
+    }
+    .message-bubble h3:first-child, .message-bubble h4:first-child {
+      margin-top: 0;
+    }
+    .message-bubble p:last-child {
+      margin-bottom: 0;
+    }
+    .message-bubble ul, .message-bubble ol {
+      padding-left: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+    .message-bubble blockquote {
+      border-left: 3px solid #0ea5e9;
+      background: #f0f9ff;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.65rem 0;
+      color: #0c4a6e;
+    }
+    .message-bubble code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: #0284c7;
+    }
+    .message-bubble table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.86rem;
+    }
+    .message-bubble th, .message-bubble td {
+      border: 1px solid #cbd5e1;
+      padding: 0.45rem 0.65rem;
+    }
+    .message-bubble th {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .msg-action-btn {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.74rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .msg-action-btn:hover {
+      background: #e0f2fe;
+      color: #0284c7;
+      border-color: #bae6fd;
+    }
+
+    .chat-input-wrapper {
+      padding: 0.9rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+
+    .chat-input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 0.5rem 0.65rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-input-box:focus-within {
+      border-color: var(--primary-light);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    .chat-textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      outline: none;
+      font-size: 0.92rem;
+      max-height: 130px;
+      padding: 0.35rem 0.25rem;
+      color: var(--text-main);
+    }
+
+    /* Typing Indicator */
+    .typing-dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284c7;
+      margin: 0 2px;
+      animation: bounceDot 1.3s infinite ease-in-out both;
+    }
+    .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    /* Unit Topic Checklist Styling */
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      margin-bottom: 0.55rem;
+      transition: all 0.2s ease;
+      gap: 0.75rem;
+    }
+
+    .topic-row:hover {
+      border-color: #7dd3fc;
+      background: #f0f9ff;
+    }
+
+    .topic-row.completed {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    /* MCQ Option Cards */
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      margin-bottom: 0.6rem;
+    }
+
+    .mcq-option:hover:not(.disabled) {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+
+    .mcq-option.selected {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .mcq-option.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .mcq-option.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .mcq-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Formula Box */
+    .formula-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.6rem 0;
+      overflow-x: auto;
+    }
+
+    /* Toast Notification */
+    .toast-container-custom {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .custom-toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 991.98px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .tutor-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .tutor-sidebar-panel {
+        max-height: 240px;
+      }
+      .chat-container {
+        height: 75vh;
+      }
+      .message-row {
+        max-width: 96%;
+      }
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 1035;
+    }
+    .sidebar-backdrop.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container-custom" id="toastContainer"></div>
+
+  <div class="app-wrapper">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <i class="bi bi-infinity"></i>
+        </div>
+        <div>
+          <div class="brand-title">OU MathProf AI</div>
+          <div class="brand-subtitle">BCA Syllabus • 2026–2027</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Academic Workspace</div>
+        <button class="nav-item-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item-btn" data-view="tutor" onclick="switchView('tutor')">
+          <i class="bi bi-robot"></i>
+          <span>AI Math Professor</span>
+        </button>
+        <button class="nav-item-btn" data-view="units" onclick="switchView('units')">
+          <i class="bi bi-journal-bookmark-fill"></i>
+          <span>Syllabus Units (I–V)</span>
+        </button>
+
+        <div class="nav-section-label">Exam & Assessment</div>
+        <button class="nav-item-btn" data-view="practice" onclick="switchView('practice')">
+          <i class="bi bi-file-earmark-text-fill"></i>
+          <span>Practice & OU Papers</span>
+        </button>
+        <button class="nav-item-btn" data-view="mcq" onclick="switchView('mcq')">
+          <i class="bi bi-ui-checks-grid"></i>
+          <span>MCQ Quiz Arena</span>
+        </button>
+
+        <div class="nav-section-label">Analytics & Resources</div>
+        <button class="nav-item-btn" data-view="progress" onclick="switchView('progress')">
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>Progress Tracker</span>
+        </button>
+        <button class="nav-item-btn" data-view="materials" onclick="switchView('materials')">
+          <i class="bi bi-book-half"></i>
+          <span>Study Materials & Lay 6e</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="textbook-badge-card">
+          <div class="fw-bold text-primary mb-1"><i class="bi bi-bookmark-star-fill me-1"></i>Core Reference Book</div>
+          <div class="text-dark fw-semibold" style="font-size: 0.74rem;">Linear Algebra and Its Applications (6th Ed.)</div>
+          <div class="text-muted" style="font-size: 0.7rem;">David C. Lay • Pearson, 2022</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h5 class="mb-0 fw-bold text-dark" id="topbarTitle">Academic Dashboard</h5>
+            <small class="text-muted d-none d-sm-inline" id="topbarSubtitle">Osmania University • Bachelor of Computer Applications (2026–2027)</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 d-none d-md-inline-flex align-items-center gap-1">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span id="headerProgressBadge">0% Syllabus Done</span>
+          </span>
+          <button class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold shadow-sm" onclick="switchView('tutor')">
+            <i class="bi bi-chat-dots-fill me-1"></i> Ask Professor
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           VIEW 1: DASHBOARD
+      ========================================================== -->
+      <section class="view-section active" id="view-dashboard">
+        <!-- Welcome Banner -->
+        <div class="hero-banner mb-4">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <span class="badge bg-white text-primary fw-bold rounded-pill px-3 py-1 mb-2">
+                <i class="bi bi-mortarboard-fill me-1"></i> Osmania University • BCA Mathematics (2026–2027)
+              </span>
+              <h2 class="fw-bold mb-2">Welcome back, BCA Scholar!</h2>
+              <p class="mb-3 opacity-90" style="max-width: 640px;">
+                Your 24/7 personal AI Mathematics Professor is ready. Master Multivariable Calculus and Linear Algebra grounded in <strong>David C. Lay (6th Ed.)</strong> with step-by-step derivations, OU exam papers, and adaptive quizzes.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-light text-primary fw-bold rounded-pill px-4 shadow-sm" onclick="switchView('tutor')">
+                  <i class="bi bi-stars me-1"></i> Start AI Tutoring Session
+                </button>
+                <button class="btn btn-outline-light fw-semibold rounded-pill px-4" onclick="switchView('units')">
+                  <i class="bi bi-list-check me-1"></i> Explore 5 Syllabus Units
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-4 mt-4 mt-lg-0">
+              <div class="bg-white bg-opacity-15 backdrop-blur rounded-4 p-3 border border-white border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold small">Overall Syllabus Mastery</span>
+                  <span class="fw-bold fs-5" id="dashOverallPct">0%</span>
+                </div>
+                <div class="progress bg-white bg-opacity-25" style="height: 10px; border-radius: 99px;">
+                  <div class="progress-bar bg-white" id="dashOverallBar" role="progressbar" style="width: 0%"></div>
+                </div>
+                <div class="d-flex justify-content-between mt-2 small opacity-90">
+                  <span id="dashTopicCountText">0 of 35 topics completed</span>
+                  <span>5 Units</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick KPI Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="edu-card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon-box bg-primary-subtle text-primary">
+                  <i class="bi bi-check2-circle"></i>
+                </div>
+                <div>
+                  <div class="text-muted small fw-medium">Topics Mastered</div>
+                  <div class="fs-4 fw-bold text-dark" id="statTopicsDone">0 / 35</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div class="edu-card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon-box bg-success-subtle text-success">
+                  <i class="bi bi-trophy-fill"></i>
+                </div>
+                <div>
+                  <div class="text-muted small fw-medium">Avg. Quiz Score</div>
+                  <div class="fs-4 fw-bold text-dark" id="statAvgScore">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div class="edu-card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon-box bg-info-subtle text-info">
+                  <i class="bi bi-journal-check"></i>
+                </div>
+                <div>
+                  <div class="text-muted small fw-medium">Quizzes Taken</div>
+                  <div class="fs-4 fw-bold text-dark" id="statQuizzesTaken">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-xl-3">
+            <div class="edu-card p-3 h-100">
+              <div class="d-flex align-items-center gap-3">
+                <div class="stat-icon-box bg-warning-subtle text-warning">
+                  <i class="bi bi-fire"></i>
+                </div>
+                <div>
+                  <div class="text-muted small fw-medium">Study Streak</div>
+                  <div class="fs-4 fw-bold text-dark" id="statStreak">1 Day</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Launch Unit Cards & AI Modes -->
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-layers-fill text-primary me-2"></i>OU BCA Syllabus Units (2026–2027)</h5>
+              <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="switchView('units')">View All Details</button>
+            </div>
+            <div class="row g-3" id="dashboardUnitsGrid">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-3"><i class="bi bi-cpu-fill text-primary me-2"></i>Professor Quick Modes</h5>
+            <div class="edu-card p-3 mb-3">
+              <div class="d-grid gap-2">
+                <button class="btn btn-light border text-start p-3 rounded-3 d-flex align-items-center gap-3" onclick="launchTutorWithMode('concept', 'Explain Euler’s Theorem on Homogeneous Functions from beginner intuition to proof and an OU exam example.')">
+                  <span class="badge bg-primary rounded-3 p-2"><i class="bi bi-lightbulb-fill fs-5"></i></span>
+                  <div>
+                    <div class="fw-bold text-dark small">Concept Explainer</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Beginner → Advanced intuition & theorems</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-light border text-start p-3 rounded-3 d-flex align-items-center gap-3" onclick="launchTutorWithMode('solver', 'Solve step-by-step: Find the eigenvalues and eigenvectors of the matrix A = [[4, 1], [2, 3]].')">
+                  <span class="badge bg-info rounded-3 p-2"><i class="bi bi-calculator-fill fs-5"></i></span>
+                  <div>
+                    <div class="fw-bold text-dark small">Step-by-Step Problem Solver</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Detailed algebraic & calculus derivations</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-light border text-start p-3 rounded-3 d-flex align-items-center gap-3" onclick="launchTutorWithMode('textbook', 'Using David C. Lay 6th Edition, explain the Invertible Matrix Theorem (Chapter 2 / Unit III) and how it connects row reduction, linear independence, and Ax = b.')">
+                  <span class="badge bg-teal bg-success rounded-3 p-2"><i class="bi bi-book-fill fs-5"></i></span>
+                  <div>
+                    <div class="fw-bold text-dark small">David C. Lay 6th Ed. Mode</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">Verified chapter & theorem references</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-light border text-start p-3 rounded-3 d-flex align-items-center gap-3" onclick="switchView('practice')">
+                  <span class="badge bg-warning text-dark rounded-3 p-2"><i class="bi bi-file-earmark-ruled-fill fs-5"></i></span>
+                  <div>
+                    <div class="fw-bold text-dark small">OU Model Paper Generator</div>
+                    <div class="text-muted" style="font-size: 0.75rem;">3M Short & 12M Long Answer Papers</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Next Recommended Topic -->
+            <div class="edu-card p-3 bg-primary-subtle border-primary-subtle">
+              <div class="small fw-bold text-primary mb-1"><i class="bi bi-compass-fill me-1"></i>Recommended Next Step</div>
+              <div class="fw-semibold text-dark small mb-2" id="nextTopicRecommendation">Start with Unit I: Functions of Two or More Variables</div>
+              <button class="btn btn-primary btn-sm rounded-pill w-100 fw-semibold" id="nextTopicBtn">
+                Learn Now with AI Professor
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 2: AI MATH PROFESSOR (CHATGPT-STYLE INTERFACE)
+      ========================================================== -->
+      <section class="view-section" id="view-tutor">
+        <div class="tutor-layout">
+          <!-- Left Prompt & Unit Helper Panel -->
+          <div class="tutor-sidebar-panel">
+            <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
+              <span class="fw-bold small text-dark"><i class="bi bi-sparkles text-primary me-1"></i>Syllabus Prompts</span>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="clearChatHistory()" title="Clear Conversation">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+            <div class="p-2 overflow-y-auto flex-1">
+              <div class="mb-2">
+                <label class="form-label small fw-bold text-muted px-1 mb-1">Filter by Syllabus Unit</label>
+                <select class="form-select form-select-sm rounded-3" id="promptUnitFilter" onchange="renderSuggestedPrompts()">
+                  <option value="all">All 5 Syllabus Units</option>
+                  <option value="1">Unit I: Partial Differentiation</option>
+                  <option value="2">Unit II: Total Diff. & Optimization</option>
+                  <option value="3">Unit III: Linear Equations (Lay Ch.1)</option>
+                  <option value="4">Unit IV: Vector Spaces & Eigenvalues</option>
+                  <option value="5">Unit V: Diagonalization & Orthogonality</option>
+                </select>
+              </div>
+              <div id="suggestedPromptsList" class="d-grid gap-2 mt-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Main Chat Area -->
+          <div class="chat-container">
+            <div class="chat-header-bar">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success rounded-circle p-1" style="width:10px;height:10px;"></span>
+                <span class="fw-bold text-dark small">Prof. Gemini • OU BCA Math AI</span>
+              </div>
+
+              <!-- Teaching Mode Pills -->
+              <div class="mode-pill-group" id="tutorModePills">
+                <button class="mode-pill active" data-mode="concept" onclick="setTutorMode('concept')">
+                  <i class="bi bi-lightbulb me-1"></i>Concept Explainer
+                </button>
+                <button class="mode-pill" data-mode="solver" onclick="setTutorMode('solver')">
+                  <i class="bi bi-calculator me-1"></i>Step-by-Step Solver
+                </button>
+                <button class="mode-pill" data-mode="textbook" onclick="setTutorMode('textbook')">
+                  <i class="bi bi-book me-1"></i>Lay 6th Ed. Mode
+                </button>
+                <button class="mode-pill" data-mode="doubt" onclick="setTutorMode('doubt')">
+                  <i class="bi bi-question-circle me-1"></i>Doubt Clearing
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-messages-area" id="chatMessagesArea">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Input Box -->
+            <div class="chat-input-wrapper">
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="badge bg-light text-secondary border fw-normal">Math Tips: Use standard notation like <code>f(x,y) = x^3 + y^3 - 3axy</code> or <code>A = [[2,1],[1,2]]</code></span>
+              </div>
+              <div class="chat-input-box">
+                <textarea
+                  id="chatInput"
+                  class="chat-textarea"
+                  rows="1"
+                  placeholder="Ask your OU BCA Mathematics Professor anything (e.g., 'Explain Lagrange multipliers with an example' or 'Find row reduced echelon form of...')..."
+                  onkeydown="handleChatKeydown(event)"
+                  oninput="autoResizeTextarea(this)"
+                ></textarea>
+                <button class="btn btn-primary rounded-3 px-3 py-2 fw-semibold" id="sendChatBtn" onclick="sendUserMessage()">
+                  <i class="bi bi-send-fill"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 3: SYLLABUS UNITS EXPLORER (UNITS I - V)
+      ========================================================== -->
+      <section class="view-section" id="view-units">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+          <div>
+            <h4 class="fw-bold mb-1">Osmania University BCA Mathematics Syllabus (2026–2027)</h4>
+            <p class="text-muted mb-0 small">Check off topics as you master them or click <strong>Learn with AI Professor</strong> for full lessons, proofs, and worked examples.</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" onclick="expandAllUnits(true)">Expand All</button>
+            <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="expandAllUnits(false)">Collapse All</button>
+          </div>
+        </div>
+
+        <div id="unitsAccordionContainer" class="d-flex flex-column gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: PRACTICE QUESTIONS & OU EXAM PAPER GENERATOR
+      ========================================================== -->
+      <section class="view-section" id="view-practice">
+        <div class="edu-card p-4 mb-4">
+          <div class="row align-items-end g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-bold small text-dark">Select Paper / Question Type</label>
+              <select class="form-select rounded-3" id="examPaperType">
+                <option value="university_model">Full OU University Model Paper (80 Marks: Sec A 3M & Sec B 12M)</option>
+                <option value="internal_exam">OU Internal Assessment Paper (20 Marks: Short & Long)</option>
+                <option value="important_bank">Unit-Wise Important Questions Bank (With Solutions)</option>
+                <option value="worked_problems">Step-by-Step Solved Numericals Worksheet</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold small text-dark">Syllabus Scope</label>
+              <select class="form-select rounded-3" id="examUnitScope">
+                <option value="all">All 5 Units (Complete Syllabus)</option>
+                <option value="Unit I: Partial Differentiation">Unit I: Partial Differentiation</option>
+                <option value="Unit II: Total Differentiation and Optimization">Unit II: Total Differentiation & Optimization</option>
+                <option value="Unit III: Linear Equations in Linear Algebra (David C. Lay Ch. 1)">Unit III: Linear Equations in Linear Algebra</option>
+                <option value="Unit IV: Vector Spaces and Eigenvalues (David C. Lay Ch. 4 & 5)">Unit IV: Vector Spaces & Eigenvalues</option>
+                <option value="Unit V: Diagonalization and Applications (David C. Lay Ch. 5 & 6)">Unit V: Diagonalization & Applications</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100 rounded-3 fw-bold py-2 shadow-sm" id="generatePaperBtn" onclick="generateExamPaper()">
+                <i class="bi bi-magic me-1"></i> Generate Exam Paper with AI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Area for Generated Question Paper -->
+        <div class="edu-card p-4" id="examPaperOutputCard">
+          <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
+            <div>
+              <span class="badge bg-primary-subtle text-primary mb-1">Osmania University Examination Format</span>
+              <h5 class="fw-bold mb-0" id="examOutputTitle">Sample OU BCA Model Question Paper (2026–2027)</h5>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="copyElementText('examPaperContent')">
+                <i class="bi bi-clipboard me-1"></i> Copy Paper
+              </button>
+            </div>
+          </div>
+          <div id="examPaperContent" class="message-bubble border-0 p-0 shadow-none">
+            <!-- Preloaded high-quality OU sample paper rendered on load -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 5: MCQ QUIZ ARENA
+      ========================================================== -->
+      <section class="view-section" id="view-mcq">
+        <!-- Quiz Setup Bar -->
+        <div class="edu-card p-4 mb-4" id="mcqSetupCard">
+          <div class="row align-items-end g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-bold small">Select Unit for MCQ Quiz</label>
+              <select class="form-select rounded-3" id="mcqUnitSelect">
+                <option value="all">Full Syllabus Mock Test (Units I–V)</option>
+                <option value="1">Unit I: Partial Differentiation</option>
+                <option value="2">Unit II: Total Differentiation & Optimization</option>
+                <option value="3">Unit III: Linear Equations in Linear Algebra</option>
+                <option value="4">Unit IV: Vector Spaces & Eigenvalues</option>
+                <option value="5">Unit V: Diagonalization & Applications</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold small">Question Source</label>
+              <select class="form-select rounded-3" id="mcqSourceSelect">
+                <option value="builtin">Curated OU BCA Question Bank (Instant)</option>
+                <option value="ai">AI Professor Fresh Generated Quiz (5 Questions)</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary w-100 rounded-3 fw-bold py-2 shadow-sm" id="startQuizBtn" onclick="startMcqQuiz()">
+                <i class="bi bi-play-circle-fill me-1"></i> Start Interactive MCQ Test
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Quiz Container -->
+        <div id="mcqActiveContainer" style="display: none;">
+          <div class="edu-card p-4">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+              <div>
+                <span class="badge bg-primary rounded-pill px-3 py-1" id="quizUnitBadge">Unit Quiz</span>
+                <span class="ms-2 fw-bold text-muted small" id="quizProgressLabel">Question 1 of 5</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="fw-bold text-primary"><i class="bi bi-stopwatch me-1"></i><span id="quizTimerDisplay">00:00</span></span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle" id="quizLiveScoreBadge">Score: 0</span>
+              </div>
+            </div>
+
+            <div id="quizQuestionBox" class="mb-4">
+              <!-- Question & Options rendered here -->
+            </div>
+
+            <div id="quizExplanationBox" class="alert alert-info rounded-3 border-info-subtle" style="display: none;">
+              <!-- Step-by-step explanation shown after answering -->
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-2">
+              <button class="btn btn-outline-secondary rounded-pill px-4" onclick="resetQuizUI()">Exit Quiz</button>
+              <button class="btn btn-primary rounded-pill px-4 fw-semibold" id="nextQuizQuestionBtn" onclick="nextQuizQuestion()" disabled>
+                Next Question <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Result Summary Card -->
+        <div id="mcqResultContainer" style="display: none;">
+          <div class="edu-card p-4 text-center">
+            <div class="stat-icon-box bg-primary-subtle text-primary mx-auto mb-3" style="width:64px;height:64px;font-size:2rem;">
+              <i class="bi bi-award-fill"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Quiz Completed!</h3>
+            <p class="text-muted mb-3" id="quizResultSubtitle">Your score has been recorded in your Progress Tracker.</p>
+            <div class="display-5 fw-extrabold text-primary mb-3" id="quizFinalScoreText">4 / 5 (80%)</div>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <button class="btn btn-primary rounded-pill px-4 fw-semibold" onclick="startMcqQuiz()">Retake Quiz</button>
+              <button class="btn btn-outline-primary rounded-pill px-4" onclick="switchView('progress')">View Progress Tracker</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 6: PROGRESS TRACKER
+      ========================================================== -->
+      <section class="view-section" id="view-progress">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="edu-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-bar-chart-steps text-primary me-2"></i>Unit-Wise Syllabus Completion</h5>
+                <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="resetAllProgress()">Reset Progress</button>
+              </div>
+              <div id="unitProgressBarsContainer" class="d-flex flex-column gap-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="edu-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="fw-bold mb-2"><i class="bi bi-robot text-primary me-2"></i>AI Professor Study Advisor</h5>
+                <p class="text-muted small">Get personalized study feedback based on your completed syllabus topics and MCQ test scores.</p>
+                <div id="aiStudyAdviceBox" class="p-3 rounded-3 bg-primary-bg border border-primary-subtle small">
+                  Click the button below to let Prof. Gemini analyze your current syllabus mastery and suggest an optimal revision plan for Osmania University exams.
+                </div>
+              </div>
+              <button class="btn btn-primary rounded-pill fw-semibold mt-3 w-100" id="getAdviceBtn" onclick="generateStudyAdvice()">
+                <i class="bi bi-stars me-1"></i> Generate Personalized Study Plan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz History Table -->
+        <div class="edu-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-clock-history text-primary me-2"></i>MCQ Assessment History</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Date</th>
+                  <th>Unit / Test Scope</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Time Taken</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="quizHistoryTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 7: STUDY MATERIALS & DAVID C. LAY 6TH ED. REFERENCE
+      ========================================================== -->
+      <section class="view-section" id="view-materials">
+        <div class="hero-banner mb-4" style="padding: 1.5rem 2rem;">
+          <h4 class="fw-bold mb-1">Formula Sheets, Core Theorems & Textbook Mapping</h4>
+          <p class="mb-0 small opacity-90">
+            Aligned with Osmania University BCA (2026–2027) & <strong>David C. Lay, Steven R. Lay, Judi J. McDonald — Linear Algebra and Its Applications, 6th Edition, Pearson Education, 2022</strong>.
+          </p>
+        </div>
+
+        <!-- Tabs for Materials -->
+        <ul class="nav nav-pills mb-3 gap-2" id="materialsTabs">
+          <li class="nav-item">
+            <button class="nav-link active rounded-pill fw-semibold" onclick="switchMaterialTab('lay-guide', this)">
+              <i class="bi bi-book me-1"></i> David C. Lay (6th Ed.) Chapter Mapping
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link rounded-pill fw-semibold" onclick="switchMaterialTab('calculus-formulas', this)">
+              <i class="bi bi-function me-1"></i> Units I & II: Calculus Formulas & Theorems
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link rounded-pill fw-semibold" onclick="switchMaterialTab('linalg-theorems', this)">
+              <i class="bi bi-grid-3x3 me-1"></i> Units III–V: Linear Algebra Theorems
+            </button>
+          </li>
+        </ul>
+
+        <div id="materialTabContent">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. SYLLABUS DATA & TEXTBOOK MAPPING (OU BCA 2026–2027 + DAVID C. LAY 6E)
+    // =========================================================================
+    const SYLLABUS_DATA = [
+      {
+        id: 1,
+        unitCode: "Unit I",
+        title: "Partial Differentiation",
+        subtitle: "Multivariable Calculus, Homogeneous Functions & Jacobians",
+        textbookRef: "Standard Multivariable Calculus Reference (Foundational Unit)",
+        color: "#0284c7",
+        topics: [
+          { id: "u1_t1", name: "Functions of two or more variables: Domain, Level Curves & Limits" },
+          { id: "u1_t2", name: "Continuity of functions of two variables" },
+          { id: "u1_t3", name: "First-order partial derivatives & geometric interpretation" },
+          { id: "u1_t4", name: "Higher-order partial derivatives & Clairaut's / Schwarz's Theorem (f_xy = f_yx)" },
+          { id: "u1_t5", name: "Homogeneous functions & Euler's Theorem (1st & 2nd order forms)" },
+          { id: "u1_t6", name: "Composite functions & Chain Rule for partial derivatives" },
+          { id: "u1_t7", name: "Differentiation of Implicit Functions using partial derivatives" },
+          { id: "u1_t8", name: "Jacobians: Definition, properties, functional dependence & inverse Jacobians" }
+        ]
+      },
+      {
+        id: 2,
+        unitCode: "Unit II",
+        title: "Total Differentiation and Optimization",
+        subtitle: "Taylor Expansions, Extrema & Lagrange Multipliers",
+        textbookRef: "Standard Multivariable Calculus Reference (Optimization Unit)",
+        color: "#0d9488",
+        topics: [
+          { id: "u2_t1", name: "Total differential (dz) & small errors / approximations" },
+          { id: "u2_t2", name: "Taylor's Theorem for functions of two variables (expansion about (a, b))" },
+          { id: "u2_t3", name: "Maclaurin's series expansion for two-variable functions" },
+          { id: "u2_t4", name: "Stationary points, critical points & Second Derivative Test (rt - s² criterion)" },
+          { id: "u2_t5", name: "Unconstrained Maxima, Minima & Saddle Points of two-variable functions" },
+          { id: "u2_t6", name: "Lagrange's Method of Undetermined Multipliers (single constraint)" },
+          { id: "u2_t7", name: "Constrained optimization problems in business, geometry & computing" }
+        ]
+      },
+      {
+        id: 3,
+        unitCode: "Unit III",
+        title: "Linear Equations in Linear Algebra",
+        subtitle: "Row Reduction, Matrix Equations & Linear Transformations",
+        textbookRef: "David C. Lay, 6th Ed. (2022) — Chapter 1 (Sections 1.1 to 1.9)",
+        color: "#2563eb",
+        topics: [
+          { id: "u3_t1", name: "Systems of linear equations & augmented matrices (Lay Sec. 1.1)" },
+          { id: "u3_t2", name: "Row reduction, Echelon Form (REF) & Reduced Row Echelon Form (RREF) (Lay Sec. 1.2)" },
+          { id: "u3_t3", name: "Vector equations, linear combinations & Span{v1, ..., vp} (Lay Sec. 1.3)" },
+          { id: "u3_t4", name: "The Matrix Equation Ax = b & existence of solutions (Lay Sec. 1.4)" },
+          { id: "u3_t5", name: "Solution sets of homogeneous & non-homogeneous linear systems (Lay Sec. 1.5)" },
+          { id: "u3_t6", name: "Linear independence of vector sets & matrix columns (Lay Sec. 1.7)" },
+          { id: "u3_t7", name: "Introduction to Linear Transformations & standard matrix of a transformation (Lay Sec. 1.8–1.9)" }
+        ]
+      },
+      {
+        id: 4,
+        unitCode: "Unit IV",
+        title: "Vector Spaces and Eigenvalues",
+        subtitle: "Subspaces, Basis, Rank-Nullity & Characteristic Polynomials",
+        textbookRef: "David C. Lay, 6th Ed. (2022) — Chapter 4 (4.1–4.7) & Chapter 5 (5.1–5.2)",
+        color: "#4f46e5",
+        topics: [
+          { id: "u4_t1", name: "Vector spaces and subspaces (Lay Sec. 4.1)" },
+          { id: "u4_t2", name: "Null spaces (Nul A), Column spaces (Col A) & Linear Transformations (Lay Sec. 4.2)" },
+          { id: "u4_t3", name: "Linearly independent sets and Bases of vector spaces (Lay Sec. 4.3)" },
+          { id: "u4_t4", name: "Coordinate systems & Dimension of a vector space (Lay Sec. 4.4–4.5)" },
+          { id: "u4_t5", name: "Rank of a matrix & the Rank-Nullity Theorem (Lay Sec. 4.6)" },
+          { id: "u4_t6", name: "Change of Basis & coordinate transition matrices (Lay Sec. 4.7)" },
+          { id: "u4_t7", name: "Eigenvectors, Eigenvalues & the Characteristic Equation det(A - λI) = 0 (Lay Sec. 5.1–5.2)" }
+        ]
+      },
+      {
+        id: 5,
+        unitCode: "Unit V",
+        title: "Diagonalization and Applications",
+        subtitle: "Spectral Decomposition, Orthogonality, Gram-Schmidt & Least-Squares",
+        textbookRef: "David C. Lay, 6th Ed. (2022) — Chapter 5 (5.3–5.5) & Chapter 6 (6.1–6.5)",
+        color: "#0369a1",
+        topics: [
+          { id: "u5_t1", name: "Diagonalization of matrices (A = PDP⁻¹) & powers of matrices (Lay Sec. 5.3)" },
+          { id: "u5_t2", name: "Eigenvectors of linear transformations & Complex Eigenvalues (Lay Sec. 5.4–5.5)" },
+          { id: "u5_t3", name: "Inner product, vector length (norm) & orthogonality in Rⁿ (Lay Sec. 6.1)" },
+          { id: "u5_t4", name: "Orthogonal sets, orthogonal bases & Orthogonal Projections (Lay Sec. 6.2–6.3)" },
+          { id: "u5_t5", name: "The Gram-Schmidt Orthogonalization Process (Lay Sec. 6.4)" },
+          { id: "u5_t6", name: "Least-Squares Problems (AᵀAx̂ = Aᵀb) & linear regression applications (Lay Sec. 6.5)" }
+        ]
+      }
+    ];
+
+    // Curated Built-in MCQ Bank covering all 5 Units
+    const BUILTIN_MCQS = [
+      {
+        unit: 1,
+        question: "If $u = \\sin^{-1}\\left(\\frac{x^2 + y^2}{x + y}\\right)$, then by Euler's Theorem on homogeneous functions, what is the value of $x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y}$?",
+        options: ["$\\tan u$", "$\\sin u$", "$2\\tan u$", "$\\cot u$"],
+        correctIndex: 0,
+        explanation: "Let $z = \\sin u = \\frac{x^2 + y^2}{x + y}$. Notice that $z(tx, ty) = \\frac{t^2(x^2+y^2)}{t(x+y)} = t^1 z(x,y)$, so $z$ is homogeneous of degree $n = 1$. By Euler's Theorem, $x\\frac{\\partial z}{\\partial x} + y\\frac{\\partial z}{\\partial y} = 1 \\cdot z$. Substituting $z = \\sin u$ gives $\\cos u \\left(x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y}\\right) = \\sin u \\implies x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = \\tan u$."
+      },
+      {
+        unit: 1,
+        question: "If $x = r\\cos\\theta$ and $y = r\\sin\\theta$, what is the Jacobian $\\frac{\\partial(x,y)}{\\partial(r,\\theta)}$?",
+        options: ["$1$", "$r$", "$r^2$", "$\\frac{1}{r}$"],
+        correctIndex: 1,
+        explanation: "The Jacobian determinant is $\\begin{vmatrix} \\frac{\\partial x}{\\partial r} & \\frac{\\partial x}{\\partial \\theta} \\\\ \\frac{\\partial y}{\\partial r} & \\frac{\\partial y}{\\partial \\theta} \\end{vmatrix} = \\begin{vmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{vmatrix} = r\\cos^2\\theta + r\\sin^2\\theta = r$."
+      },
+      {
+        unit: 2,
+        question: "At a stationary point $(a, b)$ of $f(x, y)$, let $r = f_{xx}(a,b)$, $s = f_{xy}(a,b)$, and $t = f_{yy}(a,b)$. Under which condition does $f(x, y)$ have a local maximum at $(a, b)$?",
+        options: ["$rt - s^2 > 0$ and $r > 0$", "$rt - s^2 > 0$ and $r < 0$", "$rt - s^2 < 0$", "$rt - s^2 = 0$"],
+        correctIndex: 1,
+        explanation: "By the Second Derivative Test for functions of two variables: if $rt - s^2 > 0$ and $r < 0$, the Hessian is negative definite and $f(a,b)$ is a local maximum. If $rt - s^2 > 0$ and $r > 0$, it is a local minimum. If $rt - s^2 < 0$, it is a saddle point."
+      },
+      {
+        unit: 2,
+        question: "In Lagrange's Method of Undetermined Multipliers to extremize $f(x, y)$ subject to $g(x, y) = 0$, the auxiliary Lagrangian function is defined as:",
+        options: ["$F(x,y,\\lambda) = f(x,y) \\cdot \\lambda g(x,y)$", "$F(x,y,\\lambda) = f(x,y) + \\lambda g(x,y)$", "$F(x,y,\\lambda) = \\frac{f(x,y)}{g(x,y)} + \\lambda$", "$F(x,y,\\lambda) = \\nabla f \\times \\nabla g$"],
+        correctIndex: 1,
+        explanation: "Lagrange's auxiliary function is $F(x, y, \\lambda) = f(x, y) + \\lambda g(x, y)$. Setting $\\nabla F = 0$ yields $\\nabla f = -\\lambda \\nabla g$, meaning the gradient of $f$ is parallel to the gradient of the constraint $g$."
+      },
+      {
+        unit: 3,
+        question: "According to David C. Lay (6th Ed., Section 1.2), a linear system $Ax = b$ is consistent if and only if the rightmost column of the augmented matrix $[A \\; b]$ is:",
+        options: ["A pivot column", "Not a pivot column", "A zero column", "Equal to the first column"],
+        correctIndex: 1,
+        explanation: "By Theorem 2 (Existence and Uniqueness Theorem) in David C. Lay (6th Ed., Ch. 1), a linear system is consistent iff an echelon form of the augmented matrix has no row of the form $[0 \\; 0 \\; \\dots \\; 0 \\; b]$ with $b \\neq 0$, i.e., the rightmost column is NOT a pivot column."
+      },
+      {
+        unit: 3,
+        question: "Let $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ be a linear transformation with standard matrix $A$. When is $T$ one-to-one (injective)? (Lay Section 1.9)",
+        options: ["The columns of $A$ span $\\mathbb{R}^m$", "The columns of $A$ are linearly independent", "$A$ is a square matrix", "The equation $Ax = b$ has infinitely many solutions"],
+        correctIndex: 1,
+        explanation: "By Theorem 12 in David C. Lay (6th Ed., Sec. 1.9), a linear transformation $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ is one-to-one if and only if the columns of its standard matrix $A$ are linearly independent (equivalently, $Ax = 0$ has only the trivial solution)."
+      },
+      {
+        unit: 4,
+        question: "If $A$ is a $5 \\times 8$ matrix with $\\text{rank}(A) = 3$, what is $\\dim(\\text{Nul } A)$ according to the Rank-Nullity Theorem (David C. Lay, Sec. 4.6)?",
+        options: ["$2$", "$3$", "$5$", "$8$"],
+        correctIndex: 2,
+        explanation: "By the Rank Theorem (Lay 6th Ed., Sec. 4.6), $\\text{rank}(A) + \\dim(\\text{Nul } A) = n$, where $n = 8$ is the number of columns. Thus, $3 + \\dim(\\text{Nul } A) = 8 \\implies \\dim(\\text{Nul } A) = 5$."
+      },
+      {
+        unit: 4,
+        question: "Which equation defines the eigenvalues $\\lambda$ of an $n \\times n$ matrix $A$? (Lay Section 5.2)",
+        options: ["$\\det(A + \\lambda I) = 0$", "$\\det(A - \\lambda I) = 0$", "$(A - \\lambda I)x = b$", "$\\text{tr}(A - \\lambda I) = 0$"],
+        correctIndex: 1,
+        explanation: "A scalar $\\lambda$ is an eigenvalue of $A$ iff $(A - \\lambda I)x = 0$ has a nontrivial solution, which holds iff $A - \\lambda I$ is not invertible, i.e., $\\det(A - \\lambda I) = 0$ (the characteristic equation)."
+      },
+      {
+        unit: 5,
+        question: "An $n \\times n$ matrix $A$ is diagonalizable ($A = PDP^{-1}$) if and only if: (David C. Lay, Theorem 5, Sec. 5.3)",
+        options: ["$A$ is invertible", "$A$ has $n$ distinct eigenvalues", "$A$ has $n$ linearly independent eigenvectors", "$\\det(A) \\neq 0$"],
+        correctIndex: 2,
+        explanation: "By the Diagonalization Theorem (Lay 6th Ed., Sec. 5.3), an $n \\times n$ matrix $A$ is diagonalizable if and only if $A$ has $n$ linearly independent eigenvectors (which form the columns of $P$). Having $n$ distinct eigenvalues is sufficient, not necessary."
+      },
+      {
+        unit: 5,
+        question: "What is the Normal Equation used to find the least-squares solution $\\hat{x}$ to an inconsistent system $Ax = b$? (David C. Lay, Sec. 6.5)",
+        options: ["$Ax = A^T b$", "$A^T A \\hat{x} = A^T b$", "$A A^T \\hat{x} = b$", "$\\hat{x} = A^{-1} b$"],
+        correctIndex: 1,
+        explanation: "In David C. Lay (6th Ed., Section 6.5, Theorem 13), the set of least-squares solutions to $Ax = b$ coincides with the nonempty set of solutions to the normal equations $A^T A \\hat{x} = A^T b$."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ou_bca_mathprof_state_v1";
+
+    let appState = {
+      completedTopics: [], // array of topic IDs e.g. ["u1_t1", "u3_t1"]
+      quizHistory: [],     // array of { date, scope, score, total, pct, duration }
+      chatHistory: [],     // array of { role: 'user'|'assistant', content: string, mode: string }
+      currentTutorMode: "concept",
+      streakDays: 1,
+      lastVisitDate: new Date().toDateString()
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+        // Update daily streak
+        const today = new Date().toDateString();
+        if (appState.lastVisitDate !== today) {
+          appState.streakDays = (appState.streakDays || 1) + 1;
+          appState.lastVisitDate = today;
+          saveState();
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. GEMINI API INTEGRATION (EXPONENTIAL BACKOFF + SYSTEM INSTRUCTION)
+    // =========================================================================
+    const apiKey = ""; // Runtime-provided key
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    const PROFESSOR_SYSTEM_PROMPT = `You are Prof. Gemini, an elite, warm, encouraging, and deeply knowledgeable Mathematics Professor teaching Osmania University (OU) Bachelor of Computer Applications (BCA) students for the 2026–2027 academic syllabus.
+
+SYLLABUS CONTEXT (OSMANIA UNIVERSITY BCA 2026–2027):
+- Unit I: Partial Differentiation (Functions of 2+ variables, limits, continuity, partial derivatives, higher-order partial derivatives, Euler's theorem on homogeneous functions, chain rule, implicit functions, Jacobians).
+- Unit II: Total Differentiation and Optimization (Total differentials, Taylor's theorem for functions of 2 variables, maxima & minima of 2-variable functions, Lagrange's method of undetermined multipliers, constrained optimization).
+- Unit III: Linear Equations in Linear Algebra (Systems of linear equations, row reduction & echelon forms, vector equations, matrix equation Ax = b, solution sets, linear independence, introduction to linear transformations, matrix of a linear transformation).
+- Unit IV: Vector Spaces and Eigenvalues (Vector spaces & subspaces, null spaces, column spaces, linear transformations, linearly independent sets, bases, coordinate systems, dimension, rank, change of basis, eigenvectors & eigenvalues, characteristic equation).
+- Unit V: Diagonalization and Applications (Diagonalization, eigenvectors & linear transformations, complex eigenvalues, inner product, length, orthogonality, orthogonal sets, orthogonal projections, Gram-Schmidt process, least-squares problems).
+
+SUGGESTED READING & TEXTBOOK ANCHOR:
+- David C. Lay, Steven R. Lay, Judi J. McDonald, "Linear Algebra and Its Applications", 6th Edition, Pearson Education, 2022.
+- Whenever discussing Units III, IV, or V, explicitly cite the corresponding chapters, sections, and theorems from David C. Lay (6th Ed.) (e.g., Chapter 1 for Linear Equations, Chapter 4 for Vector Spaces, Chapter 5 for Eigenvalues & Diagonalization, Chapter 6 for Orthogonality & Least-Squares).
+
+PEDAGOGICAL RULES:
+1. Structure explanations clearly from Beginner Intuition -> Formal Definition/Theorem -> Step-by-Step Worked Example -> Practice Problem.
+2. Always use clean LaTeX math formatting: use $...$ for inline math and $$...$$ for display equations. Never wrap LaTeX inside markdown code blocks.
+3. Show every algebraic and calculus intermediate step clearly so a BCA student preparing for Osmania University semester exams (3-mark short answers and 12-mark essay/problem questions) can follow effortlessly.
+4. Maintain an encouraging, personal professor tone.`;
+
+    async function callGeminiAPI(userPrompt, conversationHistory = [], customSystemInstruction = PROFESSOR_SYSTEM_PROMPT) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+
+      // Build contents array from recent history + current prompt
+      const contents = [];
+      const recentHistory = conversationHistory.slice(-8);
+      for (const msg of recentHistory) {
+        contents.push({
+          role: msg.role === "assistant" ? "model" : "user",
+          parts: [{ text: msg.content }]
+        });
+      }
+      contents.push({
+        role: "user",
+        parts: [{ text: userPrompt }]
+      });
+
+      const payload = {
+        contents: contents,
+        systemInstruction: {
+          parts: [{ text: customSystemInstruction }]
+        },
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 2500
+        }
+      };
+
+      const delays = [1000, 2000, 4000, 8000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (attempt < delays.length && (response.status === 429 || response.status >= 500)) {
+              await new Promise(res => setTimeout(res, delays[attempt]));
+              continue;
+            }
+            throw new Error(`API returned status ${response.status}`);
+          }
+
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) {
+            throw new Error("Empty response from Gemini model");
+          }
+          return text;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. MARKDOWN + KATEX RENDERING HELPER
+    // =========================================================================
+    function renderMathAndMarkdown(rawText) {
+      // Protect LaTeX blocks before marked parses underscores/asterisks
+      const mathBlocks = [];
+      let protectedText = rawText
+        .replace(/\$\$([\s\S]+?)\$\$/g, (match) => {
+          const id = `@@MATHBLOCK_${mathBlocks.length}@@`;
+          mathBlocks.push(match);
+          return id;
+        })
+        .replace(/\$([^\$\n]+?)\$/g, (match) => {
+          const id = `@@MATHINLINE_${mathBlocks.length}@@`;
+          mathBlocks.push(match);
+          return id;
+        });
+
+      let html = marked.parse(protectedText);
+
+      // Restore LaTeX expressions
+      mathBlocks.forEach((expr, idx) => {
+        html = html.replace(`@@MATHBLOCK_${idx}@@`, expr);
+        html = html.replace(`@@MATHINLINE_${idx}@@`, expr);
+      });
+
+      return html;
+    }
+
+    function applyKaTeX(element) {
+      if (window.renderMathInElement && element) {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & UI VIEW MANAGEMENT
+    // =========================================================================
+    const VIEW_TITLES = {
+      dashboard: ["Academic Dashboard", "Osmania University • Bachelor of Computer Applications (2026–2027)"],
+      tutor: ["AI Mathematics Professor", "Interactive 24/7 Step-by-Step Tutoring • Grounded in David C. Lay (6th Ed.)"],
+      units: ["Syllabus Units Explorer", "Track Completed & Pending Topics Across Units I–V"],
+      practice: ["Practice Questions & OU Exam Papers", "Generate 3M Short, 12M Long, Internal & Model Question Papers"],
+      mcq: ["MCQ Quiz Arena", "Unit-Wise & Full-Syllabus Tests with Step-by-Step Solutions"],
+      progress: ["Progress & Performance Tracker", "Syllabus Mastery Analytics, Quiz History & AI Study Plan"],
+      materials: ["Study Materials & Textbook Guide", "Formulas, Theorems & David C. Lay (6th Ed.) Chapter Mapping"]
+    };
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-item-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewId);
+      });
+
+      if (VIEW_TITLES[viewId]) {
+        document.getElementById("topbarTitle").textContent = VIEW_TITLES[viewId][0];
+        document.getElementById("topbarSubtitle").textContent = VIEW_TITLES[viewId][1];
+      }
+
+      toggleSidebar(false);
+
+      if (viewId === "dashboard") refreshDashboard();
+      if (viewId === "units") renderUnitsAccordion();
+      if (viewId === "progress") renderProgressTracker();
+      if (viewId === "tutor") scrollChatToBottom();
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById("appSidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      if (open) {
+        sidebar.classList.add("open");
+        backdrop.classList.add("show");
+      } else {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("show");
+      }
+    }
+
+    function showToast(message, icon = "bi-check-circle-fill") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "custom-toast";
+      toast.innerHTML = `<i class="bi ${icon} text-info"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s ease";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // 6. DASHBOARD & SYLLABUS PROGRESS CALCULATIONS
+    // =========================================================================
+    function getSyllabusStats() {
+      let totalTopics = 0;
+      let completedCount = 0;
+      const unitStats = SYLLABUS_DATA.map(unit => {
+        const uTotal = unit.topics.length;
+        const uDone = unit.topics.filter(t => appState.completedTopics.includes(t.id)).length;
+        totalTopics += uTotal;
+        completedCount += uDone;
+        return {
+          ...unit,
+          total: uTotal,
+          done: uDone,
+          pct: Math.round((uDone / uTotal) * 100)
+        };
+      });
+      const overallPct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
+      return { totalTopics, completedCount, overallPct, unitStats };
+    }
+
+    function refreshDashboard() {
+      const stats = getSyllabusStats();
+
+      // Update Hero & Header Badges
+      document.getElementById("headerProgressBadge").textContent = `${stats.overallPct}% Syllabus Done`;
+      document.getElementById("dashOverallPct").textContent = `${stats.overallPct}%`;
+      document.getElementById("dashOverallBar").style.width = `${stats.overallPct}%`;
+      document.getElementById("dashTopicCountText").textContent = `${stats.completedCount} of ${stats.totalTopics} topics completed`;
+
+      // Update KPI Cards
+      document.getElementById("statTopicsDone").textContent = `${stats.completedCount} / ${stats.totalTopics}`;
+      document.getElementById("statQuizzesTaken").textContent = appState.quizHistory.length;
+      document.getElementById("statStreak").textContent = `${appState.streakDays} Day${appState.streakDays > 1 ? "s" : ""}`;
+
+      if (appState.quizHistory.length > 0) {
+        const avg = Math.round(
+          appState.quizHistory.reduce((acc, q) => acc + q.pct, 0) / appState.quizHistory.length
+        );
+        document.getElementById("statAvgScore").textContent = `${avg}%`;
+      } else {
+        document.getElementById("statAvgScore").textContent = "—";
+      }
+
+      // Render 5 Unit Summary Cards
+      const grid = document.getElementById("dashboardUnitsGrid");
+      grid.innerHTML = stats.unitStats.map(u => `
+        <div class="col-md-6">
+          <div class="edu-card edu-card-hover p-3 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge rounded-pill px-3 py-1" style="background:${u.color}18; color:${u.color}; font-weight:700;">
+                  ${u.unitCode}
+                </span>
+                <span class="small fw-bold text-muted">${u.done}/${u.total} Topics (${u.pct}%)</span>
+              </div>
+              <h6 class="fw-bold text-dark mb-1">${u.title}</h6>
+              <p class="text-muted small mb-2">${u.subtitle}</p>
+              <div class="small text-primary fw-medium mb-3" style="font-size:0.74rem;">
+                <i class="bi bi-book me-1"></i>${u.textbookRef}
+              </div>
+            </div>
+            <div>
+              <div class="progress mb-2" style="height: 6px; border-radius: 99px;">
+                <div class="progress-bar" style="width: ${u.pct}%; background-color: ${u.color};"></div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-light border flex-1 fw-semibold" onclick="switchView('units')">
+                  Topics
+                </button>
+                <button class="btn btn-sm btn-primary flex-1 fw-semibold" onclick="teachUnitOverview(${u.id})">
+                  <i class="bi bi-robot me-1"></i>Study Unit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Find next pending topic recommendation
+      let nextTopic = null;
+      let nextUnit = null;
+      for (const u of SYLLABUS_DATA) {
+        const found = u.topics.find(t => !appState.completedTopics.includes(t.id));
+        if (found) {
+          nextTopic = found;
+          nextUnit = u;
+          break;
+        }
+      }
+
+      const recTextEl = document.getElementById("nextTopicRecommendation");
+      const recBtnEl = document.getElementById("nextTopicBtn");
+      if (nextTopic && nextUnit) {
+        recTextEl.textContent = `${nextUnit.unitCode}: ${nextTopic.name}`;
+        recBtnEl.onclick = () => teachSpecificTopic(nextUnit.unitCode, nextUnit.title, nextTopic.name, nextUnit.textbookRef);
+      } else {
+        recTextEl.textContent = "All 35 syllabus topics completed! Take a Full Syllabus Mock MCQ Test.";
+        recBtnEl.textContent = "Take Full Syllabus Quiz";
+        recBtnEl.onclick = () => switchView("mcq");
+      }
+    }
+
+    // =========================================================================
+    // 7. SYLLABUS UNITS EXPLORER & TOPIC COMPLETION TOGGLING
+    // =========================================================================
+    function renderUnitsAccordion() {
+      const container = document.getElementById("unitsAccordionContainer");
+      const stats = getSyllabusStats();
+
+      container.innerHTML = stats.unitStats.map((u, index) => `
+        <div class="edu-card overflow-hidden">
+          <div class="p-3 p-md-4 bg-white d-flex flex-wrap justify-content-between align-items-center gap-3"
+               style="cursor:pointer;"
+               data-bs-toggle="collapse"
+               data-bs-target="#collapseUnit${u.id}">
+            <div class="d-flex align-items-center gap-3">
+              <div class="stat-icon-box text-white fw-bold" style="background:${u.color};">
+                ${u.id}
+              </div>
+              <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="badge bg-primary-subtle text-primary">${u.unitCode}</span>
+                  <h5 class="fw-bold mb-0 text-dark">${u.title}</h5>
+                </div>
+                <div class="text-muted small mt-1">${u.textbookRef}</div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+              <div class="text-end">
+                <div class="fw-bold small text-dark">${u.done} / ${u.total} Completed</div>
+                <div class="progress mt-1" style="width: 120px; height: 7px;">
+                  <div class="progress-bar" style="width:${u.pct}%; background:${u.color};"></div>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down fs-5 text-muted"></i>
+            </div>
+          </div>
+
+          <div id="collapseUnit${u.id}" class="collapse ${index === 0 ? "show" : ""} unit-collapse-body">
+            <div class="p-3 p-md-4 bg-light border-top">
+              ${u.topics.map(t => {
+                const isDone = appState.completedTopics.includes(t.id);
+                return `
+                  <div class="topic-row ${isDone ? "completed" : ""}">
+                    <div class="form-check d-flex align-items-center gap-2 mb-0">
+                      <input class="form-check-input mt-0" type="checkbox" id="chk_${t.id}"
+                             style="width:1.2rem; height:1.2rem; cursor:pointer;"
+                             ${isDone ? "checked" : ""}
+                             onchange="toggleTopicCompletion('${t.id}')">
+                      <label class="form-check-label fw-medium ${isDone ? "text-success text-decoration-line-through" : "text-dark"}"
+                             for="chk_${t.id}" style="cursor:pointer;">
+                        ${t.name}
+                      </label>
+                    </div>
+                    <div class="d-flex gap-2 flex-shrink-0">
+                      <button class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold"
+                              onclick="teachSpecificTopic('${u.unitCode}', '${u.title.replace(/'/g, "\\'")}', '${t.name.replace(/'/g, "\\'")}', '${u.textbookRef.replace(/'/g, "\\'")}')">
+                        <i class="bi bi-robot me-1"></i>Learn with AI
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleTopicCompletion(topicId) {
+      const idx = appState.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        appState.completedTopics.push(topicId);
+        showToast("Topic marked as Completed!", "bi-check-circle-fill");
+      } else {
+        appState.completedTopics.splice(idx, 1);
+        showToast("Topic marked as Pending", "bi-arrow-counterclockwise");
+      }
+      saveState();
+      renderUnitsAccordion();
+      refreshDashboard();
+    }
+
+    function expandAllUnits(expand) {
+      document.querySelectorAll(".unit-collapse-body").forEach(el => {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+        expand ? bsCollapse.show() : bsCollapse.hide();
+      });
+    }
+
+    // =========================================================================
+    // 8. AI MATHEMATICS PROFESSOR CHAT ENGINE
+    // =========================================================================
+    const SUGGESTED_PROMPTS = [
+      { unit: 1, title: "Euler's Theorem Proof & Example", text: "Explain Euler's Theorem on Homogeneous Functions from beginner intuition to proof, and solve a classic Osmania University exam problem." },
+      { unit: 1, title: "Jacobians & Functional Dependence", text: "Define the Jacobian of two and three variables, state its properties, and solve an example showing functional dependence." },
+      { unit: 2, title: "Maxima & Minima (rt - s² Test)", text: "Explain the Second Derivative Test (rt - s² criterion) for functions of two variables and find the extreme values of f(x, y) = x³ + y³ - 3axy." },
+      { unit: 2, title: "Lagrange Multipliers Method", text: "Teach Lagrange's Method of Undetermined Multipliers step-by-step and find the maximum value of f(x,y,z) = xyz subject to x + y + z = 12." },
+      { unit: 3, title: "RREF & Solution Sets (Lay Ch. 1)", text: "Using David C. Lay (6th Ed., Chapter 1), explain Row Echelon Form vs Reduced Row Echelon Form and solve a 3x3 linear system step-by-step." },
+      { unit: 3, title: "Linear Independence & Span (Lay 1.3–1.7)", text: "Explain Linear Combinations, Span, and Linear Independence using David C. Lay (6th Ed., Sections 1.3 & 1.7) with concrete R³ examples." },
+      { unit: 4, title: "Null Space, Column Space & Rank (Lay Ch. 4)", text: "Using David C. Lay (6th Ed., Chapter 4), explain how to find bases for Nul A and Col A, and verify the Rank-Nullity Theorem on a 3x4 matrix." },
+      { unit: 4, title: "Eigenvalues & Characteristic Eq. (Lay Ch. 5)", text: "Explain Eigenvalues and Eigenvectors from David C. Lay (6th Ed., Sections 5.1–5.2) and compute them for a 3x3 matrix." },
+      { unit: 5, title: "Matrix Diagonalization (Lay Sec. 5.3)", text: "Explain the Diagonalization Theorem (A = PDP⁻¹) from David C. Lay (6th Ed., Section 5.3) and diagonalize a 2x2 or 3x3 matrix step-by-step." },
+      { unit: 5, title: "Gram-Schmidt & Least Squares (Lay Ch. 6)", text: "Walk through the Gram-Schmidt Orthogonalization Process (David C. Lay, Sec. 6.4) and Least-Squares Normal Equations (Sec. 6.5) with examples." }
+    ];
+
+    const MODE_INSTRUCTIONS = {
+      concept: "MODE: CONCEPT EXPLAINER (Beginner to Advanced). Start with intuitive real-world/geometric meaning, then give exact definitions, key formulas/theorems, a fully worked example, and 1 practice problem for the student.",
+      solver: "MODE: STEP-BY-STEP PROBLEM SOLVER. Break down the mathematical solution into numbered, crystal-clear steps. State every formula, row operation, or derivative rule applied at each step, and box the final answer.",
+      textbook: "MODE: TEXTBOOK REFERENCE MODE (David C. Lay, Linear Algebra and Its Applications, 6th Ed., Pearson, 2022). Explicitly cite the exact Chapter, Section, Theorem numbers, and definitions from David C. Lay (6th Ed.) for Linear Algebra topics, and connect them directly to the Osmania University BCA syllabus.",
+      doubt: "MODE: PERSONAL DOUBT CLEARING. Address the student's question directly with empathy, clarify common pitfalls or misconceptions made in university exams, and verify understanding with a quick check."
+    };
+
+    function renderSuggestedPrompts() {
+      const filter = document.getElementById("promptUnitFilter").value;
+      const list = document.getElementById("suggestedPromptsList");
+      const filtered = filter === "all"
+        ? SUGGESTED_PROMPTS
+        : SUGGESTED_PROMPTS.filter(p => String(p.unit) === filter);
+
+      list.innerHTML = filtered.map(p => `
+        <button class="btn btn-light border text-start p-2 rounded-3" onclick="sendPresetPrompt('${p.text.replace(/'/g, "\\'")}')">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge bg-primary-subtle text-primary" style="font-size:0.68rem;">Unit ${p.unit}</span>
+          </div>
+          <div class="fw-semibold text-dark" style="font-size:0.8rem;">${p.title}</div>
+        </button>
+      `).join("");
+    }
+
+    function setTutorMode(mode) {
+      appState.currentTutorMode = mode;
+      document.querySelectorAll(".mode-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      saveState();
+    }
+
+    function launchTutorWithMode(mode, promptText) {
+      setTutorMode(mode);
+      switchView("tutor");
+      document.getElementById("chatInput").value = promptText;
+      sendUserMessage();
+    }
+
+    function teachUnitOverview(unitId) {
+      const u = SYLLABUS_DATA.find(item => item.id === unitId);
+      if (!u) return;
+      const prompt = `Give me a structured roadmap and beginner-to-advanced overview of **${u.unitCode}: ${u.title}** (${u.textbookRef}) for Osmania University BCA (2026–2027). Include key definitions, core formulas/theorems, and 1 foundational worked example.`;
+      launchTutorWithMode(unitId >= 3 ? "textbook" : "concept", prompt);
+    }
+
+    function teachSpecificTopic(unitCode, unitTitle, topicName, textbookRef) {
+      const prompt = `Teach me the topic **"${topicName}"** from **${unitCode} (${unitTitle})** [${textbookRef}]. Explain from beginner level to advanced exam level with formulas, theorems, a step-by-step solved example, and a practice problem.`;
+      launchTutorWithMode("concept", prompt);
+    }
+
+    function sendPresetPrompt(text) {
+      document.getElementById("chatInput").value = text;
+      sendUserMessage();
+    }
+
+    function initChatMessages() {
+      const area = document.getElementById("chatMessagesArea");
+      if (appState.chatHistory.length === 0) {
+        const welcomeMsg = `Namaste and welcome to your **Osmania University BCA Mathematics Classroom (2026–2027)**! 🎓
+
+I am **Prof. Gemini**, your personal 24/7 Mathematics Professor. Whether you are mastering **Multivariable Calculus** (Units I & II) or **Linear Algebra** grounded in **David C. Lay's *Linear Algebra and Its Applications* (6th Edition, Pearson, 2022)** (Units III, IV & V), I will guide you step-by-step from beginner intuition to university exam mastery.
+
+**How I can help you right now:**
+- **Concept Explainer:** Ask me to explain any definition, theorem (Euler's, Taylor's, Rank-Nullity, Diagonalization, Gram-Schmidt), or geometric idea.
+- **Step-by-Step Problem Solver:** Paste any calculus derivative, Jacobian, Lagrange optimization, matrix row-reduction, or eigenvalue problem.
+- **Textbook Mode (Lay 6th Ed.):** Explore verified chapter & theorem mappings for Linear Algebra.
+
+*Pick a topic from the left sidebar or type your question below to begin!*`;
+        appState.chatHistory.push({ role: "assistant", content: welcomeMsg, mode: "concept" });
+        saveState();
+      }
+      renderAllChatMessages();
+    }
+
+    function renderAllChatMessages() {
+      const area = document.getElementById("chatMessagesArea");
+      area.innerHTML = "";
+      appState.chatHistory.forEach((msg, idx) => {
+        appendMessageBubbleDOM(msg.role, msg.content, idx);
+      });
+      scrollChatToBottom();
+    }
+
+    function appendMessageBubbleDOM(role, content, index) {
+      const area = document.getElementById("chatMessagesArea");
+      const row = document.createElement("div");
+      row.className = `message-row ${role}`;
+
+      const avatar = document.createElement("div");
+      avatar.className = `avatar-circle ${role === "assistant" ? "avatar-ai" : "avatar-user"}`;
+      avatar.innerHTML = role === "assistant" ? `<i class="bi bi-mortarboard-fill"></i>` : `<i class="bi bi-person-fill"></i>`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "message-bubble";
+      bubble.innerHTML = renderMathAndMarkdown(content);
+
+      if (role === "assistant") {
+        const actions = document.createElement("div");
+        actions.className = "msg-actions";
+        actions.innerHTML = `
+          <button class="msg-action-btn" onclick="copyRawMessage(${index})">
+            <i class="bi bi-clipboard me-1"></i>Copy
+          </button>
+          <button class="msg-action-btn" onclick="askFollowUp('Give me another practice problem with full solution on this topic.')">
+            <i class="bi bi-plus-circle me-1"></i>More Practice
+          </button>
+          <button class="msg-action-btn" onclick="askFollowUp('Simplify this explanation even further with a beginner intuition.')">
+            <i class="bi bi-magic me-1"></i>Simplify
+          </button>
+        `;
+        bubble.appendChild(actions);
+      }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      area.appendChild(row);
+      applyKaTeX(bubble);
+    }
+
+    function copyRawMessage(idx) {
+      const msg = appState.chatHistory[idx];
+      if (!msg) return;
+      copyTextFallback(msg.content);
+      showToast("Response copied to clipboard!");
+    }
+
+    function askFollowUp(promptText) {
+      document.getElementById("chatInput").value = promptText;
+      sendUserMessage();
+    }
+
+    async function sendUserMessage() {
+      const inputEl = document.getElementById("chatInput");
+      const sendBtn = document.getElementById("sendChatBtn");
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+      sendBtn.disabled = true;
+
+      // Save & render user message
+      appState.chatHistory.push({ role: "user", content: text, mode: appState.currentTutorMode });
+      appendMessageBubbleDOM("user", text, appState.chatHistory.length - 1);
+      saveState();
+      scrollChatToBottom();
+
+      // Show typing indicator
+      const area = document.getElementById("chatMessagesArea");
+      const typingRow = document.createElement("div");
+      typingRow.className = "message-row assistant";
+      typingRow.id = "typingIndicatorRow";
+      typingRow.innerHTML = `
+        <div class="avatar-circle avatar-ai"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="message-bubble">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <small class="text-muted d-block mt-1">Prof. Gemini is working through the mathematics...</small>
+        </div>
+      `;
+      area.appendChild(typingRow);
+      scrollChatToBottom();
+
+      try {
+        const modeDirective = MODE_INSTRUCTIONS[appState.currentTutorMode] || MODE_INSTRUCTIONS.concept;
+        const enrichedPrompt = `[${modeDirective}]\n\nStudent Question: ${text}`;
+        const reply = await callGeminiAPI(enrichedPrompt, appState.chatHistory.slice(0, -1));
+
+        typingRow.remove();
+        appState.chatHistory.push({ role: "assistant", content: reply, mode: appState.currentTutorMode });
+        appendMessageBubbleDOM("assistant", reply, appState.chatHistory.length - 1);
+        saveState();
+        scrollChatToBottom();
+      } catch (err) {
+        typingRow.remove();
+        const errorMsg = `I encountered a temporary connection issue while solving that problem. Please click send again or check your network connection. *(Technical detail: ${err.message})*`;
+        appState.chatHistory.push({ role: "assistant", content: errorMsg, mode: appState.currentTutorMode });
+        appendMessageBubbleDOM("assistant", errorMsg, appState.chatHistory.length - 1);
+        saveState();
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    function clearChatHistory() {
+      appState.chatHistory = [];
+      saveState();
+      initChatMessages();
+      showToast("Conversation cleared", "bi-trash3");
+    }
+
+    function handleChatKeydown(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendUserMessage();
+      }
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 130) + "px";
+    }
+
+    function scrollChatToBottom() {
+      const area = document.getElementById("chatMessagesArea");
+      if (area) area.scrollTop = area.scrollHeight;
+    }
+
+    // =========================================================================
+    // 9. PRACTICE QUESTIONS & OU MODEL PAPER GENERATOR
+    // =========================================================================
+    const DEFAULT_OU_SAMPLE_PAPER = `
+### OSMANIA UNIVERSITY — B.C.A. (CBCS) SEMESTER EXAMINATION (2026–2027)
+**Subject:** Mathematics (Multivariable Calculus & Linear Algebra) | **Max. Marks:** 80 | **Time:** 3 Hours
+
+---
+
+#### SECTION – A (Short Answer Questions: $8 \\times 3 = 24$ Marks)
+*Answer any EIGHT questions. Each question carries 3 marks.*
+
+1. **(Unit I)** Verify Clairaut's theorem ($f_{xy} = f_{yx}$) for $f(x, y) = x^3 y^2 + \\sin(xy)$.
+2. **(Unit I)** If $u = x^2 + y^2 + z^2$ where $x = e^t$, $y = e^t \\sin t$, $z = e^t \\cos t$, find $\\frac{du}{dt}$ using the chain rule.
+3. **(Unit II)** Find the total differential $dz$ of $z = x^2 y + e^{xy}$ at $(1, 0)$.
+4. **(Unit II)** State the necessary and sufficient conditions for $f(x, y)$ to have a relative minimum at a stationary point $(a, b)$.
+5. **(Unit III — Lay Ch. 1)** Determine whether the vectors $\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}, \\mathbf{v}_2 = \\begin{bmatrix} 4 \\\\ 5 \\\\ 6 \\end{bmatrix}, \\mathbf{v}_3 = \\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix}$ are linearly independent.
+6. **(Unit III — Lay Sec. 1.9)** Find the standard matrix $A$ of the linear transformation $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ that rotates points counterclockwise by $\\frac{\\pi}{2}$ radians.
+7. **(Unit IV — Lay Sec. 4.6)** Define Rank and Nullity of a matrix. If $A$ is a $4 \\times 7$ matrix with $\\text{rank}(A) = 3$, find $\\dim(\\text{Nul } A)$.
+8. **(Unit IV — Lay Sec. 5.1)** Show that $\\lambda = 2$ is an eigenvalue of $A = \\begin{bmatrix} 3 & 2 \\\\ 3 & 8 \\end{bmatrix}$? *(Hint: Check $\\det(A - \\lambda I)$ and find actual eigenvalues $\\lambda = 2, 9$).*
+9. **(Unit V — Lay Sec. 5.3)** State the Diagonalization Theorem from David C. Lay (6th Ed.).
+10. **(Unit V — Lay Sec. 6.1)** Find the orthogonal projection of $\\mathbf{y} = \\begin{bmatrix} 7 \\\\ 6 \\end{bmatrix}$ onto the line spanned by $\\mathbf{u} = \\begin{bmatrix} 4 \\\\ 2 \\end{bmatrix}$.
+
+---
+
+#### SECTION – B (Essay / Long Answer Questions: $4 \\times 14 = 56$ Marks)
+*Answer ALL questions (Internal choice from each unit).*
+
+11. **(Unit I)**
+    - **(a)** State and prove **Euler's Theorem** for a homogeneous function $f(x, y)$ of degree $n$. If $u = \\tan^{-1}\\left(\\frac{x^3 + y^3}{x - y}\\right)$, prove that $x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = \\sin 2u$.
+    - **OR**
+    - **(b)** If $x = u(1 - v)$ and $y = uv$, compute the Jacobians $J = \\frac{\\partial(x,y)}{\\partial(u,v)}$ and $J' = \\frac{\\partial(u,v)}{\\partial(x,y)}$, and verify that $JJ' = 1$.
+
+12. **(Unit II)**
+    - **(a)** Expand $f(x, y) = e^x \\cos y$ in powers of $x$ and $y$ up to third-degree terms using **Taylor's Theorem**.
+    - **OR**
+    - **(b)** Use **Lagrange's Method of Undetermined Multipliers** to find the dimensions of a rectangular box open at the top of maximum volume $V = xyz$ whose surface area is fixed at $xy + 2yz + 2zx = 48\\text{ sq. cm}$.
+
+13. **(Unit III & IV — Lay Ch. 1 & Ch. 4)**
+    - **(a)** Reduce the following system to Reduced Row Echelon Form (RREF) and express the general solution in parametric vector form (Lay Sec. 1.5):
+      $$x_1 + 2x_2 - 3x_3 + x_4 = 2, \\quad 2x_1 + 4x_2 - 5x_3 + 4x_4 = 7, \\quad -x_1 - 2x_2 + 4x_3 + x_4 = 1$$
+    - **OR**
+    - **(b)** Find a basis for the Column Space ($\\text{Col } A$) and Null Space ($\\text{Nul } A$) of $A = \\begin{bmatrix} 1 & 2 & -1 & 3 \\\\ 2 & 4 & -1 & 7 \\\\ -1 & -2 & 2 & -2 \\end{bmatrix}$, and verify the Rank-Nullity Theorem (Lay Sec. 4.2 & 4.6).
+
+14. **(Unit V — Lay Ch. 5 & Ch. 6)**
+    - **(a)** Diagonalize the matrix $A = \\begin{bmatrix} 1 & 3 & 3 \\\\ -3 & -5 & -3 \\\\ 3 & 3 & 1 \\end{bmatrix}$ by finding an invertible matrix $P$ and diagonal matrix $D$ such that $A = PDP^{-1}$ (Lay Sec. 5.3).
+    - **OR**
+    - **(b)** Apply the **Gram-Schmidt Process** (Lay Sec. 6.4) to transform the basis $\\mathbf{x}_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\mathbf{x}_2 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\mathbf{x}_3 = \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix}$ into an orthogonal basis for $\\mathbb{R}^3$.
+`;
+
+    function loadInitialSamplePaper() {
+      const container = document.getElementById("examPaperContent");
+      container.innerHTML = renderMathAndMarkdown(DEFAULT_OU_SAMPLE_PAPER);
+      applyKaTeX(container);
+    }
+
+    async function generateExamPaper() {
+      const type = document.getElementById("examPaperType").value;
+      const scope = document.getElementById("examUnitScope").value;
+      const btn = document.getElementById("generatePaperBtn");
+      const contentBox = document.getElementById("examPaperContent");
+      const titleBox = document.getElementById("examOutputTitle");
+
+      const typeLabels = {
+        university_model: "OU University Model Question Paper (80 Marks)",
+        internal_exam: "OU Internal Assessment Paper (20 Marks)",
+        important_bank: "Important Questions Bank with Detailed Solutions",
+        worked_problems: "Step-by-Step Solved Numericals Worksheet"
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Generating Paper...`;
+      titleBox.textContent = `${typeLabels[type]} — ${scope === "all" ? "All 5 Units" : scope}`;
+      contentBox.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary mb-2"></div><div class="text-muted">Prof. Gemini is drafting your Osmania University examination paper with LaTeX formatting...</div></div>`;
+
+      const prompt = `Generate a high-quality, authentic **${typeLabels[type]}** for Osmania University BCA (2026–2027) students covering **${scope === "all" ? "all 5 syllabus units (Units I to V)" : scope}**.
+      - Follow exact Osmania University exam conventions (3-mark short answer questions and 12/14-mark long analytical/problem questions).
+      - Ground Units III, IV, and V directly in David C. Lay's "Linear Algebra and Its Applications" (6th Ed., Pearson, 2022) with explicit section citations.
+      - Include clear, step-by-step solutions or answer keys at the bottom so students can self-evaluate.
+      - Use crisp LaTeX ($...$ and $$...$$) for all mathematical expressions.`;
+
+      try {
+        const result = await callGeminiAPI(prompt, []);
+        contentBox.innerHTML = renderMathAndMarkdown(result);
+        applyKaTeX(contentBox);
+        showToast("Exam paper generated successfully!");
+      } catch (err) {
+        contentBox.innerHTML = `<div class="alert alert-danger">Failed to generate paper: ${err.message}. Please try again.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="bi bi-magic me-1"></i> Generate Exam Paper with AI`;
+      }
+    }
+
+    // =========================================================================
+    // 10. INTERACTIVE MCQ QUIZ ENGINE (BUILT-IN + AI GENERATED)
+    // =========================================================================
+    let activeQuiz = {
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      answeredCurrent: false,
+      timerSeconds: 0,
+      timerInterval: null,
+      scopeLabel: ""
+    };
+
+    async function startMcqQuiz() {
+      const unitVal = document.getElementById("mcqUnitSelect").value;
+      const sourceVal = document.getElementById("mcqSourceSelect").value;
+      const startBtn = document.getElementById("startQuizBtn");
+
+      document.getElementById("mcqResultContainer").style.display = "none";
+
+      if (sourceVal === "builtin") {
+        let pool = unitVal === "all"
+          ? [...BUILTIN_MCQS]
+          : BUILTIN_MCQS.filter(q => String(q.unit) === unitVal);
+
+        // Shuffle pool
+        pool.sort(() => Math.random() - 0.5);
+        activeQuiz.questions = pool.slice(0, Math.min(5, pool.length));
+        activeQuiz.scopeLabel = unitVal === "all" ? "Full Syllabus (Units I–V)" : `Unit ${unitVal}`;
+        beginQuizSession();
+      } else {
+        // Generate 5 fresh MCQs via Gemini API
+        startBtn.disabled = true;
+        startBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Creating AI Quiz...`;
+
+        const unitDesc = unitVal === "all"
+          ? "all 5 units of the Osmania University BCA 2026–2027 Mathematics syllabus"
+          : `Unit ${unitVal} (${SYLLABUS_DATA.find(u => String(u.id) === unitVal)?.title})`;
+
+        const prompt = `Create 5 rigorous, university-level Multiple Choice Questions (MCQs) on ${unitDesc} for Osmania University BCA (2026–2027) students (grounded in David C. Lay 6th Ed. where applicable).
+Return ONLY valid JSON (no markdown fences) as an array of 5 objects with this exact schema:
+[
+  {
+    "unit": 1,
+    "question": "Question string with $LaTeX$ math escaped properly for JSON",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "correctIndex": 0,
+    "explanation": "Step-by-step mathematical explanation with $LaTeX$"
+  }
+]`;
+
+        try {
+          const raw = await callGeminiAPI(prompt, []);
+          const cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+          const parsed = JSON.parse(cleaned);
+          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("Invalid quiz format");
+          activeQuiz.questions = parsed;
+          activeQuiz.scopeLabel = unitVal === "all" ? "AI Full Syllabus Quiz" : `AI Unit ${unitVal} Quiz`;
+          beginQuizSession();
+        } catch (err) {
+          showToast("Falling back to curated OU question bank...", "bi-info-circle");
+          let pool = unitVal === "all" ? [...BUILTIN_MCQS] : BUILTIN_MCQS.filter(q => String(q.unit) === unitVal);
+          activeQuiz.questions = pool.slice(0, 5);
+          activeQuiz.scopeLabel = unitVal === "all" ? "Full Syllabus (Units I–V)" : `Unit ${unitVal}`;
+          beginQuizSession();
+        } finally {
+          startBtn.disabled = false;
+          startBtn.innerHTML = `<i class="bi bi-play-circle-fill me-1"></i> Start Interactive MCQ Test`;
+        }
+      }
+    }
+
+    function beginQuizSession() {
+      activeQuiz.currentIndex = 0;
+      activeQuiz.score = 0;
+      activeQuiz.answeredCurrent = false;
+      activeQuiz.timerSeconds = 0;
+
+      clearInterval(activeQuiz.timerInterval);
+      activeQuiz.timerInterval = setInterval(() => {
+        activeQuiz.timerSeconds++;
+        const mins = String(Math.floor(activeQuiz.timerSeconds / 60)).padStart(2, "0");
+        const secs = String(activeQuiz.timerSeconds % 60).padStart(2, "0");
+        document.getElementById("quizTimerDisplay").textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      document.getElementById("mcqSetupCard").style.display = "none";
+      document.getElementById("mcqActiveContainer").style.display = "block";
+      document.getElementById("quizUnitBadge").textContent = activeQuiz.scopeLabel;
+      renderCurrentQuizQuestion();
+    }
+
+    function renderCurrentQuizQuestion() {
+      const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+      const total = activeQuiz.questions.length;
+      activeQuiz.answeredCurrent = false;
+
+      document.getElementById("quizProgressLabel").textContent = `Question ${activeQuiz.currentIndex + 1} of ${total}`;
+      document.getElementById("quizLiveScoreBadge").textContent = `Score: ${activeQuiz.score}`;
+      document.getElementById("nextQuizQuestionBtn").disabled = true;
+      document.getElementById("nextQuizQuestionBtn").innerHTML =
+        activeQuiz.currentIndex === total - 1
+          ? `Finish & Save Score <i class="bi bi-check-circle ms-1"></i>`
+          : `Next Question <i class="bi bi-arrow-right ms-1"></i>`;
+
+      const expBox = document.getElementById("quizExplanationBox");
+      expBox.style.display = "none";
+      expBox.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      const qBox = document.getElementById("quizQuestionBox");
+      qBox.innerHTML = `
+        <div class="fw-bold fs-6 text-dark mb-3">${qObj.question}</div>
+        <div id="quizOptionsList">
+          ${qObj.options.map((opt, idx) => `
+            <div class="mcq-option" id="mcqOpt_${idx}" onclick="selectMcqOption(${idx})">
+              <div class="mcq-badge">${letters[idx]}</div>
+              <div class="flex-1">${opt}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      applyKaTeX(qBox);
+    }
+
+    function selectMcqOption(selectedIdx) {
+      if (activeQuiz.answeredCurrent) return;
+      activeQuiz.answeredCurrent = true;
+
+      const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+      const isCorrect = selectedIdx === qObj.correctIndex;
+      if (isCorrect) activeQuiz.score++;
+
+      document.getElementById("quizLiveScoreBadge").textContent = `Score: ${activeQuiz.score}`;
+
+      qObj.options.forEach((_, idx) => {
+        const el = document.getElementById(`mcqOpt_${idx}`);
+        el.classList.add("disabled");
+        if (idx === qObj.correctIndex) {
+          el.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          el.classList.add("wrong");
+        }
+      });
+
+      const expBox = document.getElementById("quizExplanationBox");
+      expBox.style.display = "block";
+      expBox.className = `alert ${isCorrect ? "alert-success border-success-subtle" : "alert-warning border-warning-subtle"} rounded-3 mt-3`;
+      expBox.innerHTML = `
+        <div class="fw-bold mb-1">
+          <i class="bi ${isCorrect ? "bi-check-circle-fill text-success" : "bi-exclamation-triangle-fill text-danger"} me-1"></i>
+          ${isCorrect ? "Correct!" : "Incorrect"} — Step-by-Step Solution:
+        </div>
+        <div class="small">${qObj.explanation}</div>
+      `;
+      applyKaTeX(expBox);
+
+      document.getElementById("nextQuizQuestionBtn").disabled = false;
+    }
+
+    function nextQuizQuestion() {
+      if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+        activeQuiz.currentIndex++;
+        renderCurrentQuizQuestion();
+      } else {
+        finishMcqQuiz();
+      }
+    }
+
+    function finishMcqQuiz() {
+      clearInterval(activeQuiz.timerInterval);
+      const total = activeQuiz.questions.length;
+      const pct = Math.round((activeQuiz.score / total) * 100);
+      const mins = String(Math.floor(activeQuiz.timerSeconds / 60)).padStart(2, "0");
+      const secs = String(activeQuiz.timerSeconds % 60).padStart(2, "0");
+
+      appState.quizHistory.unshift({
+        date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        scope: activeQuiz.scopeLabel,
+        score: activeQuiz.score,
+        total: total,
+        pct: pct,
+        duration: `${mins}:${secs}`
+      });
+      saveState();
+      refreshDashboard();
+
+      document.getElementById("mcqActiveContainer").style.display = "none";
+      document.getElementById("mcqSetupCard").style.display = "block";
+      document.getElementById("mcqResultContainer").style.display = "block";
+      document.getElementById("quizFinalScoreText").textContent = `${activeQuiz.score} / ${total} (${pct}%)`;
+      showToast(`Quiz saved! You scored ${pct}%`);
+    }
+
+    function resetQuizUI() {
+      clearInterval(activeQuiz.timerInterval);
+      document.getElementById("mcqActiveContainer").style.display = "none";
+      document.getElementById("mcqResultContainer").style.display = "none";
+      document.getElementById("mcqSetupCard").style.display = "block";
+    }
+
+    // =========================================================================
+    // 11. PROGRESS TRACKER & AI STUDY ADVISOR
+    // =========================================================================
+    function renderProgressTracker() {
+      const stats = getSyllabusStats();
+      const barsContainer = document.getElementById("unitProgressBarsContainer");
+
+      barsContainer.innerHTML = stats.unitStats.map(u => `
+        <div>
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-semibold small text-dark">${u.unitCode}: ${u.title}</span>
+            <span class="small fw-bold" style="color:${u.color};">${u.done}/${u.total} (${u.pct}%)</span>
+          </div>
+          <div class="progress" style="height: 10px; border-radius: 99px;">
+            <div class="progress-bar" style="width:${u.pct}%; background-color:${u.color};"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const tbody = document.getElementById("quizHistoryTableBody");
+      if (appState.quizHistory.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">No quizzes taken yet. Head over to the <strong>MCQ Quiz Arena</strong> to test your knowledge!</td></tr>`;
+      } else {
+        tbody.innerHTML = appState.quizHistory.map(q => `
+          <tr>
+            <td class="small text-muted">${q.date}</td>
+            <td class="fw-semibold text-dark">${q.scope}</td>
+            <td>${q.score} / ${q.total}</td>
+            <td><span class="badge ${q.pct >= 75 ? "bg-success-subtle text-success" : q.pct >= 50 ? "bg-warning-subtle text-warning" : "bg-danger-subtle text-danger"}">${q.pct}%</span></td>
+            <td class="small text-muted">${q.duration}</td>
+            <td>${q.pct >= 75 ? '<span class="text-success small fw-bold"><i class="bi bi-check-circle-fill me-1"></i>Mastered</span>' : '<span class="text-primary small fw-semibold">Needs Revision</span>'}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    async function generateStudyAdvice() {
+      const btn = document.getElementById("getAdviceBtn");
+      const box = document.getElementById("aiStudyAdviceBox");
+      const stats = getSyllabusStats();
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Analyzing Progress...`;
+      box.innerHTML = `<div class="text-muted">Evaluating your unit completion and quiz performance...</div>`;
+
+      const summary = stats.unitStats.map(u => `${u.unitCode} (${u.title}): ${u.pct}% complete`).join("; ");
+      const quizSummary = appState.quizHistory.length > 0
+        ? appState.quizHistory.slice(0, 5).map(q => `${q.scope}: ${q.pct}%`).join(", ")
+        : "No quizzes taken yet.";
+
+      const prompt = `Act as an Osmania University BCA Mathematics academic mentor. Based on this student's current progress:
+- Syllabus Completion: ${summary}
+- Recent Quiz Scores: ${quizSummary}
+
+Provide a concise, encouraging, actionable 4-point study & revision plan tailored for Osmania University BCA exams (2026–2027), referencing David C. Lay (6th Ed.) for Linear Algebra units.`;
+
+      try {
+        const advice = await callGeminiAPI(prompt, []);
+        box.innerHTML = renderMathAndMarkdown(advice);
+        applyKaTeX(box);
+      } catch (err) {
+        box.innerHTML = `<span class="text-danger">Unable to generate study plan right now: ${err.message}</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="bi bi-stars me-1"></i> Generate Personalized Study Plan`;
+      }
+    }
+
+    function resetAllProgress() {
+      appState.completedTopics = [];
+      appState.quizHistory = [];
+      saveState();
+      renderProgressTracker();
+      refreshDashboard();
+      showToast("All progress data reset", "bi-arrow-counterclockwise");
+    }
+
+    // =========================================================================
+    // 12. STUDY MATERIALS & DAVID C. LAY (6TH ED.) REFERENCE HUB
+    // =========================================================================
+    const MATERIALS_HTML = {
+      "lay-guide": `
+        <div class="edu-card p-4">
+          <h5 class="fw-bold text-primary mb-2">Textbook Alignment: David C. Lay, <em>Linear Algebra and Its Applications</em> (6th Ed., Pearson, 2022)</h5>
+          <p class="text-muted small mb-4">Direct chapter-by-chapter mapping between the official Osmania University BCA (2026–2027) syllabus and the prescribed textbook.</p>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-primary">
+                <tr>
+                  <th style="width:16%;">OU BCA Unit</th>
+                  <th style="width:24%;">David C. Lay (6th Ed.) Chapter</th>
+                  <th style="width:38%;">Key Sections & Core Theorems</th>
+                  <th style="width:22%;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge bg-primary">Unit III</span><br><strong>Linear Equations in Linear Algebra</strong></td>
+                  <td><strong>Chapter 1:</strong> Linear Equations in Linear Algebra</td>
+                  <td>
+                    <ul class="mb-0 small ps-3">
+                      <li><strong>Sec 1.1–1.2:</strong> Systems of Linear Equations, Row Reduction & Echelon Forms (Theorem 2: Existence & Uniqueness)</li>
+                      <li><strong>Sec 1.3–1.5:</strong> Vector Equations, $Ax = b$, Solution Sets of Linear Systems</li>
+                      <li><strong>Sec 1.7:</strong> Linear Independence (Theorems 7, 8, 9)</li>
+                      <li><strong>Sec 1.8–1.9:</strong> Linear Transformations & Standard Matrix (Theorem 10, 12)</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill w-100" onclick="launchTutorWithMode('textbook', 'Summarize Chapter 1 of David C. Lay (6th Ed.) for OU BCA Unit III with key theorems and examples.')">
+                      <i class="bi bi-robot me-1"></i>Study Ch. 1 with AI
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-indigo bg-primary">Unit IV</span><br><strong>Vector Spaces and Eigenvalues</strong></td>
+                  <td><strong>Chapter 4:</strong> Vector Spaces<br><strong>Chapter 5:</strong> Eigenvalues & Eigenvectors</td>
+                  <td>
+                    <ul class="mb-0 small ps-3">
+                      <li><strong>Sec 4.1–4.2:</strong> Vector Spaces, Subspaces, $\\text{Nul } A$ & $\\text{Col } A$</li>
+                      <li><strong>Sec 4.3–4.5:</strong> Linearly Independent Sets, Bases, Coordinates & Dimension</li>
+                      <li><strong>Sec 4.6–4.7:</strong> Rank-Nullity Theorem (Theorem 14) & Change of Basis</li>
+                      <li><strong>Sec 5.1–5.2:</strong> Eigenvectors, Eigenvalues & Characteristic Equation $\\det(A - \\lambda I) = 0$</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill w-100" onclick="launchTutorWithMode('textbook', 'Explain Chapter 4 (Vector Spaces & Rank) and Sections 5.1-5.2 (Eigenvalues) from David C. Lay 6th Ed. for OU BCA Unit IV.')">
+                      <i class="bi bi-robot me-1"></i>Study Ch. 4 & 5 with AI
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="badge bg-info text-dark">Unit V</span><br><strong>Diagonalization and Applications</strong></td>
+                  <td><strong>Chapter 5:</strong> Sec 5.3–5.5<br><strong>Chapter 6:</strong> Orthogonality & Least-Squares</td>
+                  <td>
+                    <ul class="mb-0 small ps-3">
+                      <li><strong>Sec 5.3–5.5:</strong> Diagonalization ($A = PDP^{-1}$, Theorem 5) & Complex Eigenvalues</li>
+                      <li><strong>Sec 6.1–6.3:</strong> Inner Product, Length, Orthogonality & Orthogonal Projections (Theorem 8)</li>
+                      <li><strong>Sec 6.4:</strong> The Gram-Schmidt Process (Theorem 11)</li>
+                      <li><strong>Sec 6.5:</strong> Least-Squares Problems & Normal Equations $A^T A \\hat{x} = A^T b$ (Theorem 13)</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill w-100" onclick="launchTutorWithMode('textbook', 'Explain Diagonalization (Sec 5.3), Gram-Schmidt (Sec 6.4), and Least-Squares (Sec 6.5) from David C. Lay 6th Ed. for OU BCA Unit V.')">
+                      <i class="bi bi-robot me-1"></i>Study Ch. 5 & 6 with AI
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+      "calculus-formulas": `
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="edu-card p-4 h-100">
+              <span class="badge bg-primary-subtle text-primary mb-2">Unit I</span>
+              <h5 class="fw-bold">Euler's Theorem on Homogeneous Functions</h5>
+              <p class="small text-muted">If $f(x, y)$ is homogeneous of degree $n$, i.e., $f(tx, ty) = t^n f(x, y)$:</p>
+              <div class="formula-box">
+                $$x\\frac{\\partial f}{\\partial x} + y\\frac{\\partial f}{\\partial y} = n f(x, y)$$
+                $$x^2\\frac{\\partial^2 f}{\\partial x^2} + 2xy\\frac{\\partial^2 f}{\\partial x \\partial y} + y^2\\frac{\\partial^2 f}{\\partial y^2} = n(n - 1)f(x, y)$$
+              </div>
+              <h6 class="fw-bold mt-3">Jacobian Determinant</h6>
+              <div class="formula-box">
+                $$J = \\frac{\\partial(u, v)}{\\partial(x, y)} = \\begin{vmatrix} u_x & u_y \\\\ v_x & v_y \\end{vmatrix}, \\quad J \\cdot J' = 1$$
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="edu-card p-4 h-100">
+              <span class="badge bg-success-subtle text-success mb-2">Unit II</span>
+              <h5 class="fw-bold">Taylor's Theorem & Extrema (Two Variables)</h5>
+              <div class="formula-box">
+                $$f(a+h, b+k) = f(a,b) + (hf_x + kf_y) + \\frac{1}{2!}(h^2 f_{xx} + 2hk f_{xy} + k^2 f_{yy}) + \\cdots$$
+              </div>
+              <h6 class="fw-bold mt-3">Lagrange's Method of Undetermined Multipliers</h6>
+              <p class="small text-muted mb-1">To extremize $f(x,y,z)$ subject to $g(x,y,z) = 0$, construct $F = f + \\lambda g$ and solve:</p>
+              <div class="formula-box">
+                $$\\frac{\\partial F}{\\partial x} = 0, \\quad \\frac{\\partial F}{\\partial y} = 0, \\quad \\frac{\\partial F}{\\partial z} = 0, \\quad g(x,y,z) = 0$$
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+      "linalg-theorems": `
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="edu-card p-4 h-100">
+              <span class="badge bg-primary-subtle text-primary mb-2">Units III & IV • Lay Ch. 1 & 4</span>
+              <h5 class="fw-bold">Rank-Nullity & Invertible Matrix Theorems</h5>
+              <div class="formula-box">
+                $$\\text{rank}(A) + \\dim(\\text{Nul } A) = n \\quad (\\text{where } A \\text{ is } m \\times n)$$
+              </div>
+              <p class="small text-muted">For an $n \\times n$ matrix $A$ (David C. Lay, Theorem 8, Sec. 2.3 & Sec. 4.6), the following are equivalent:</p>
+              <ul class="small mb-0">
+                <li>$A$ is invertible ($\\det A \\neq 0$).</li>
+                <li>The RREF of $A$ is the identity matrix $I_n$.</li>
+                <li>The columns of $A$ are linearly independent and span $\\mathbb{R}^n$.</li>
+                <li>$\\text{rank}(A) = n$ and $\\dim(\\text{Nul } A) = 0$.</li>
+                <li>$0$ is NOT an eigenvalue of $A$.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="edu-card p-4 h-100">
+              <span class="badge bg-info-subtle text-info mb-2">Unit V • Lay Ch. 5 & 6</span>
+              <h5 class="fw-bold">Diagonalization, Gram-Schmidt & Least Squares</h5>
+              <div class="formula-box">
+                <strong>Diagonalization:</strong> $A = PDP^{-1} \\implies A^k = PD^k P^{-1}$
+              </div>
+              <div class="formula-box">
+                <strong>Gram-Schmidt Process:</strong>
+                $$\\mathbf{v}_1 = \\mathbf{x}_1, \\quad \\mathbf{v}_k = \\mathbf{x}_k - \\sum_{j=1}^{k-1} \\frac{\\mathbf{x}_k \\cdot \\mathbf{v}_j}{\\mathbf{v}_j \\cdot \\mathbf{v}_j}\\mathbf{v}_j$$
+              </div>
+              <div class="formula-box">
+                <strong>Least-Squares Normal Equation:</strong> $A^T A \\hat{x} = A^T b$
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function switchMaterialTab(tabKey, btnEl) {
+      document.querySelectorAll("#materialsTabs .nav-link").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const container = document.getElementById("materialTabContent");
+      container.innerHTML = MATERIALS_HTML[tabKey] || "";
+      applyKaTeX(container);
+    }
+
+    // =========================================================================
+    // 13. CLIPBOARD UTILITY (IFRAME SAFE)
+    // =========================================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        console.warn("Copy failed:", e);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyElementText(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      copyTextFallback(el.innerText);
+      showToast("Question paper copied to clipboard!");
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      setTutorMode(appState.currentTutorMode || "concept");
+      refreshDashboard();
+      renderSuggestedPrompts();
+      initChatMessages();
+      renderUnitsAccordion();
+      loadInitialSamplePaper();
+      renderProgressTracker();
+      switchMaterialTab("lay-guide", document.querySelector("#materialsTabs .nav-link"));
+
+      // Ensure KaTeX renders all initial static/dynamic formulas once deferred script loads
+      setTimeout(() => {
+        applyKaTeX(document.body);
+      }, 300);
+    });
+  </script>
+</body>
+</html>
