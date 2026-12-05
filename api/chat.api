@@ -1,0 +1,85 @@
+async function ai(input, out) {
+  out.innerHTML = '<span class="mut">Thinking…</span>';
+  try {
+    const systemText = typeof SYS !== 'undefined' ? SYS : '';
+    const promptText = Array.isArray(input)
+      ? input.map(m => `${m.role === 'user' ? 'Student' : 'MathMentor'}: ${m.content}`).join('\n\n')
+      : String(input || '');
+
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ system: systemText, prompt: promptText })
+    });
+
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      out.innerHTML = '<p class="err">' + esc(data.error || 'Something went wrong.') + '</p>';
+      return '';
+    }
+
+    const reply = data.text || '';
+    out.innerHTML = md(reply);
+    return reply;
+  } catch (e) {
+    out.innerHTML = '<p class="err">' + esc(e.message || 'Network error.') + '</p>';
+    return '';
+  }
+}
+
+function mcq(el) {
+  el.innerHTML = `<div class="card"><h2>Quick MCQ Practice</h2><p class="sub">Topic-wise multiple choice questions on Osmania BCA Semester 1 Mathematics.</p><div class="row"><div class="field"><label>Topic</label><select id="mq-s">${UNITS.map(u => `<option>${u.code}: ${u.title}</option>`).join('')}<option>Mixed Semester 1</option></select></div><div class="field"><label>Questions</label><select id="mq-n"><option>5</option><option selected>8</option><option>10</option></select></div><button class="btn" id="mq-go">Generate Quiz</button></div></div><div id="mq-out"></div>`;
+
+  el.querySelector('#mq-go').onclick = async () => {
+    const sc = el.querySelector('#mq-s').value, n = +el.querySelector('#mq-n').value, o = el.querySelector('#mq-out');
+    o.innerHTML = '<p class="mut">Preparing your quiz…</p>';
+    let Q;
+    try {
+      const quizPrompt =
+        SYS +
+        `\n\nWrite ${n} multiple-choice questions (mix of conceptual and numerical, moderate difficulty) on ${sc}. Plain-text maths, no LaTeX. Exactly one correct option each. Return ONLY valid JSON array (no markdown fences): [{"q":"","o":["","","",""],"a":0,"e":"short explanation"}] where a is the index of the correct option.`;
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ system: SYS, prompt: quizPrompt })
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || 'Quiz failed');
+
+      const raw = (data.text || '').replace(/```json|```/gi, '').trim();
+      Q = JSON.parse(raw);
+      if (!Array.isArray(Q) || !Q.length) throw new Error('Invalid quiz format');
+    } catch (e) {
+      o.innerHTML = '<p class="err">Could not build the quiz. Please try again.</p>';
+      return;
+    }
+
+    const ans = Array(Q.length).fill(null);
+    o.innerHTML = `<div class="card">${Q.map((q, i) => `<div class="q" id="q${i}"><p class="qt">${i + 1}. ${esc(q.q)}</p>${q.o.map((opt, j) => `<label class="opt" data-q="${i}" data-i="${j}"><input type="radio" name="q${i}"> ${esc(opt)}</label>`).join('')}<div class="exp" id="e${i}"></div></div>`).join('')}<div class="row" style="margin-top:14px"><button class="btn" id="mq-sub">Submit Quiz</button><span id="mq-sc" class="sub"></span></div></div>`;
+
+    o.querySelectorAll('.opt').forEach(lb => lb.onclick = () => {
+      const qi = +lb.dataset.q, oi = +lb.dataset.i;
+      ans[qi] = oi;
+      o.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x => x.classList.remove('sel'));
+      lb.classList.add('sel');
+    });
+
+    o.querySelector('#mq-sub').onclick = () => {
+      let right = 0;
+      Q.forEach((q, i) => {
+        const picked = ans[i], box = o.querySelector(`#q${i}`), exp = o.querySelector(`#e${i}`);
+        box.querySelectorAll('.opt').forEach((lb, j) => {
+          lb.classList.remove('ok', 'no');
+          if (j === q.a) lb.classList.add('ok');
+          else if (j === picked) lb.classList.add('no');
+        });
+        if (picked === q.a) right++;
+        exp.style.display = 'block';
+        exp.innerHTML = `<strong>${picked === q.a ? 'Correct' : 'Answer: ' + esc(q.o[q.a])} —</strong> ${esc(q.e)}`;
+      });
+      o.querySelector('#mq-sc').textContent = `Score: ${right} / ${Q.length} (${Math.round(right / Q.length * 100)}%)`;
+      bump(right / Q.length);
+    };
+  };
+}
