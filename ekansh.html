@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OU MathProf AI</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
+    .app { width: 100%; max-width: 820px; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-top: 4px; }
+    .chat-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; min-height: 320px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; white-space: pre-wrap; }
+    .msg { padding: 12px 14px; border-radius: 10px; line-height: 1.5; }
+    .user { background: #2563eb; align-self: flex-end; max-width: 80%; }
+    .ai { background: #334155; align-self: flex-start; max-width: 90%; }
+    form { display: flex; gap: 10px; }
+    input { flex: 1; padding: 12px 14px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
+    button { padding: 12px 20px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div>
+      <h1>OU MathProf AI</h1>
+      <div class="sub">Osmania University BCA • Multivariable Calculus &amp; Linear Algebra</div>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+      <div class="msg ai">Namaste! Koi bhi matrix, eigenvalue, partial derivative ya calculus ka sawaal poochho.</div>
+    </div>
+
+    <form id="chatForm">
+      <input id="promptInput" type="text" placeholder="Ask a math question (e.g., What is a matrix?)" required />
+      <button id="sendBtn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const chatForm = document.getElementById("chatForm");
+    const promptInput = document.getElementById("promptInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatBox = document.getElementById("chatBox");
+    const history = [];
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return div;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = promptInput.value.trim();
+      if (!prompt) return;
+
+      addMessage(prompt, "user");
+      promptInput.value = "";
+      sendBtn.disabled = true;
+      const loadingMsg = addMessage("Thinking...", "ai");
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, history })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          loadingMsg.textContent = `Error (${res.status}): ${data.error || "Request failed"}`;
+        } else {
+          const reply = data.text || "No response received.";
+          loadingMsg.textContent = reply;
+          history.push({ role: "user", content: prompt });
+          history.push({ role: "assistant", content: reply });
+        }
+      } catch (err) {
+        loadingMsg.textContent = `Network Error: ${err.message}`;
+      } finally {
+        sendBtn.disabled = false;
+        promptInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
